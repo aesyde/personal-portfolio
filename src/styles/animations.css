@@ -23,7 +23,7 @@
 @keyframes dialog-pop-in {
   from {
     opacity: 0;
-    transform: translateY(14px) scale(0.98);
+    transform: translateY(22px) scale(0.94);
   }
   to {
     opacity: 1;
@@ -34,11 +34,64 @@
 @keyframes drawer-slide-down {
   from {
     opacity: 0;
-    transform: translateY(-8px);
+    transform: translateY(-10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes badge-float {
+  0%, 100% {
+    transform: translateY(0) rotate(-1.2deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(1.2deg);
+  }
+}
+
+@keyframes brand-wiggle {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  35% {
+    transform: rotate(-14deg) scale(1.1);
+  }
+  70% {
+    transform: rotate(10deg) scale(1.06);
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes tab-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes vinyl-pulse-ring {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(247, 201, 72, 0.45), var(--shadow-retro-md);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(247, 201, 72, 0), var(--shadow-retro-md);
   }
 }
 
@@ -47,39 +100,89 @@
   animation: cursor-blink 900ms steps(2, jump-none) infinite;
 }
 
-/* Vinyl Disc Rotation (synced to playback state) */
-.vinyl-disc.is-spinning,
-#vinyl-player.is-playing #vinyl-disc {
-  animation: vinyl-spin 4.2s linear infinite;
+/* Brand Mark Hover Wiggle */
+.brand-link:hover img {
+  animation: brand-wiggle 440ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-/* Scroll Reveal Choreography */
+/* Hero Availability Gentle Floating Badge */
+.hero-availability.is-visible {
+  animation: badge-float 4.8s ease-in-out 700ms infinite;
+}
+
+/* Studio Marquee Strip */
+.studio-marquee-track {
+  animation: marquee-scroll 26s linear infinite;
+}
+
+.studio-marquee:hover .studio-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Vinyl Disc Rotation & Tonearm Swing (synced to playback state) */
+.vinyl-disc.is-spinning,
+#vinyl-player.is-playing #vinyl-disc {
+  animation: vinyl-spin 3.8s linear infinite;
+}
+
+#vinyl-player .vinyl-tonearm {
+  transform-origin: 84% 16%;
+  transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#vinyl-player.is-playing .vinyl-tonearm {
+  transform: rotate(16deg);
+}
+
+#vinyl-player.is-playing .vinyl-play-btn {
+  animation: vinyl-pulse-ring 1.8s ease-out infinite;
+}
+
+/* Choreographed Spring Scroll Reveal with Per-Element Stagger */
 [data-reveal] {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translate3d(0, 34px, 0) scale(0.96);
   transition:
-    opacity 460ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 640ms cubic-bezier(0.34, 1.56, 0.64, 1) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
 }
 
 [data-reveal].is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Showcase Panel Switch Transition */
+.showcase-panel:not([hidden]) {
+  animation: tab-panel-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Dialog & Mobile Drawer Entrances */
 .project-detail-dialog:not([hidden]) .dialog-sheet {
-  animation: dialog-pop-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: dialog-pop-in 320ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
 .mobile-nav-drawer:not([hidden]) {
-  animation: drawer-slide-down 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: drawer-slide-down 240ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
-/* Preloader Dismiss Fade */
+/* Preloader Stage Curtain Lift */
+.preloader {
+  transition:
+    transform 460ms cubic-bezier(0.76, 0, 0.24, 1),
+    opacity 360ms ease;
+}
+
 .preloader.is-dismissing {
-  opacity: 0;
-  transition: opacity 220ms ease;
+  transform: translate3d(0, -104%, 0);
+  opacity: 0.96;
+}
+
+/* Smooth GPU Parallax on Hero Backdrop */
+#hero-backdrop {
+  will-change: transform;
+  transition: transform 80ms linear;
 }
 
 /* Strict Reduced-Motion Compliance */
@@ -99,13 +202,22 @@
     transition: none !important;
   }
 
+  .studio-marquee-track {
+    animation: none !important;
+  }
+
+  .hero-availability.is-visible {
+    animation: none !important;
+  }
+
   .typewriter-cursor {
     animation: none !important;
     opacity: 1;
   }
 
   .vinyl-disc.is-spinning,
-  #vinyl-player.is-playing #vinyl-disc {
+  #vinyl-player.is-playing #vinyl-disc,
+  #vinyl-player.is-playing .vinyl-play-btn {
     animation: none !important;
   }
 
@@ -115,7 +227,9 @@
 
   .nav-pill-indicator,
   .tab-indicator,
-  .scroll-ribbon-progress {
+  .scroll-ribbon-progress,
+  #hero-backdrop {
     transition: none !important;
+    transform: none !important;
   }
 }

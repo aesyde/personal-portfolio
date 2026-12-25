@@ -6,7 +6,7 @@ import { prefersReducedMotion } from './motion.js';
  * @param {object} [options]
  * @param {() => void} [options.onComplete]
  */
-export function initPreloader({ onComplete } = {}) {
+export function initPreloader({ onCurtainLift, onComplete } = {}) {
   const preloaderEl = document.getElementById('preloader');
   const percentEl = document.getElementById('preloader-percent');
   const barEl = document.getElementById('preloader-bar');
@@ -71,12 +71,14 @@ export function initPreloader({ onComplete } = {}) {
     };
 
     if (immediate || prefersReducedMotion()) {
+      onCurtainLift?.();
       finalize();
       return;
     }
 
     preloaderEl.classList.add('is-dismissing');
-    window.setTimeout(finalize, 200);
+    onCurtainLift?.();
+    window.setTimeout(finalize, 440);
   }
 
   function handleKeydown(event) {
@@ -100,7 +102,7 @@ export function initPreloader({ onComplete } = {}) {
   }
   document.addEventListener('keydown', handleKeydown);
 
-  const durationMs = 520;
+  const durationMs = 640;
   const startTime = performance.now();
 
   function tick(now) {

@@ -69,6 +69,6 @@
   --nav-offset: 96px;
   --space-section-y: clamp(3.25rem, 6.5vw, 5.75rem);
   --focus-outline: 3px solid #F7C948;
-  --transition-snappy: 180ms cubic-bezier(0.22, 1, 0.36, 1);
-  --transition-spring: 340ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-snappy: 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition-spring: 380ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }

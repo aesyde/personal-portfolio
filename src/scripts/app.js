@@ -1,5 +1,5 @@
 import { PORTFOLIO_CONFIG } from '../data/portfolio-data.js';
-import { initScrollReveals, observeReveals, soundEngine } from './motion.js';
+import { initCardTilt, initScrollParallax, initScrollReveals, observeReveals, soundEngine } from './motion.js';
 import { initPreloader } from './preloader.js';
 import { initNavScrollSpy } from './nav-scrollspy.js';
 import { initTypewriter } from './typewriter.js';
@@ -233,12 +233,29 @@ function hydrateContentFromConfig(config) {
 function bootstrapPortfolio() {
   hydrateContentFromConfig(PORTFOLIO_CONFIG);
 
-  initScrollReveals(document);
+  const lanyardController = initLanyardPhysics({
+    stageEl: document.getElementById('lanyard-stage'),
+    cardEl: document.getElementById('lanyard-card'),
+    strapOuterEl: document.getElementById('lanyard-strap-outer'),
+    strapStripeEls: document.querySelectorAll('#lanyard-strap-stripes path'),
+    flipBtn: document.getElementById('lanyard-flip-btn'),
+    soundEngine
+  });
+
+  let heroRevealed = false;
+  function revealHeroChoreography() {
+    if (heroRevealed) {
+      observeReveals(document);
+      return;
+    }
+    heroRevealed = true;
+    initScrollReveals(document);
+    lanyardController?.nudge?.(0.18, -1.05);
+  }
 
   initPreloader({
-    onComplete: () => {
-      observeReveals(document);
-    }
+    onCurtainLift: revealHeroChoreography,
+    onComplete: revealHeroChoreography
   });
 
   initNavScrollSpy({
@@ -249,15 +266,6 @@ function bootstrapPortfolio() {
   initTypewriter({
     element: document.getElementById('typewriter-role'),
     roles: PORTFOLIO_CONFIG.owner.roles
-  });
-
-  initLanyardPhysics({
-    stageEl: document.getElementById('lanyard-stage'),
-    cardEl: document.getElementById('lanyard-card'),
-    strapOuterEl: document.getElementById('lanyard-strap-outer'),
-    strapStripeEls: document.querySelectorAll('#lanyard-strap-stripes path'),
-    flipBtn: document.getElementById('lanyard-flip-btn'),
-    soundEngine
   });
 
   initVinylPlayer({
@@ -285,7 +293,8 @@ function bootstrapPortfolio() {
     soundEngine
   });
 
-  observeReveals(document);
+  initScrollParallax();
+  initCardTilt();
 }
 
 if (document.readyState === 'loading') {

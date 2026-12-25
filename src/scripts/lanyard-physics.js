@@ -346,6 +346,15 @@ export function initLanyardPhysics({
   }
 
   return {
+    nudge(angle = 0.17, velocity = -0.95) {
+      if (destroyed || prefersReducedMotion()) {
+        return;
+      }
+      theta = clamp(angle, -0.24, 0.24);
+      omega = velocity;
+      lastFrameTime = performance.now();
+      startLoop();
+    },
     destroy() {
       destroyed = true;
       if (rafId) {

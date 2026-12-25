@@ -120,6 +120,9 @@ export function observeReveals(root = document) {
   const observer = getRevealObserver();
   const viewportHeight = window.innerHeight || document.documentElement.clientHeight || 800;
 
+  let viewportStaggerIdx = 0;
+  let scrollStaggerIdx = 0;
+
   targets.forEach((el) => {
     if (el.classList.contains('is-visible')) {
       return;
@@ -127,9 +130,17 @@ export function observeReveals(root = document) {
     const rect = el.getBoundingClientRect();
     const isVisibleInViewport = rect.height > 0 && rect.top < viewportHeight * 1.02 && rect.bottom > 0;
     if (isVisibleInViewport) {
-      el.classList.add('is-visible');
+      const delayMs = Math.min(viewportStaggerIdx * 75, 450);
+      el.style.setProperty('--reveal-delay', `${delayMs}ms`);
+      viewportStaggerIdx += 1;
+      requestAnimationFrame(() => {
+        el.classList.add('is-visible');
+      });
       return;
     }
+    const delayMs = Math.min((scrollStaggerIdx % 4) * 70, 280);
+    el.style.setProperty('--reveal-delay', `${delayMs}ms`);
+    scrollStaggerIdx += 1;
     observer.observe(el);
   });
 }
@@ -141,6 +152,95 @@ export function observeReveals(root = document) {
 export function initScrollReveals(root = document) {
   document.documentElement.classList.toggle('reduced-motion', prefersReducedMotion());
   observeReveals(root);
+}
+
+/**
+ * Subtle scroll-linked parallax on the hero backdrop SVG (disabled under reduced motion).
+ */
+export function initScrollParallax() {
+  const backdrop = document.getElementById('hero-backdrop');
+  if (!backdrop || typeof window === 'undefined') {
+    return () => {};
+  }
+
+  let ticking = false;
+  function update() {
+    ticking = false;
+    if (prefersReducedMotion()) {
+      backdrop.style.transform = '';
+      return;
+    }
+    const y = Math.min(window.scrollY || 0, 900);
+    backdrop.style.transform = `translate3d(0, ${(y * 0.14).toFixed(1)}px, 0) scale(1.03)`;
+  }
+
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  const unsub = onReducedMotionChange((reduced) => {
+    if (reduced) {
+      backdrop.style.transform = '';
+    }
+  });
+  update();
+
+  return () => {
+    window.removeEventListener('scroll', onScroll);
+    unsub();
+  };
+}
+
+/**
+ * Subtle pointer-tracked 3D tilt on project cards (desktop fine pointers only).
+ */
+export function initCardTilt() {
+  if (typeof window === 'undefined' || typeof document === 'undefined') {
+    return () => {};
+  }
+
+  function onPointerMove(event) {
+    if (prefersReducedMotion() || event.pointerType !== 'mouse') {
+      return;
+    }
+    const card = event.target instanceof Element ? event.target.closest('.project-card') : null;
+    if (!card) {
+      return;
+    }
+    const rect = card.getBoundingClientRect();
+    if (!rect.width || !rect.height) {
+      return;
+    }
+    const px = (event.clientX - rect.left) / rect.width - 0.5;
+    const py = (event.clientY - rect.top) / rect.height - 0.5;
+    const rotY = (px * 7).toFixed(2);
+    const rotX = (-py * 7).toFixed(2);
+    card.style.transform = `perspective(900px) rotateX(${rotX}deg) rotateY(${rotY}deg) translate3d(-3px, -5px, 0)`;
+  }
+
+  function onPointerOut(event) {
+    const card = event.target instanceof Element ? event.target.closest('.project-card') : null;
+    if (!card) {
+      return;
+    }
+    const next = event.relatedTarget;
+    if (next instanceof Node && card.contains(next)) {
+      return;
+    }
+    card.style.transform = '';
+  }
+
+  document.addEventListener('pointermove', onPointerMove, { passive: true });
+  document.addEventListener('pointerout', onPointerOut, { passive: true });
+
+  return () => {
+    document.removeEventListener('pointermove', onPointerMove);
+    document.removeEventListener('pointerout', onPointerOut);
+  };
 }
 
 /**
