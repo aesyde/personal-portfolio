@@ -62,10 +62,15 @@ export function initLanyardPhysics({
   let lastFrameTime = performance.now();
   let destroyed = false;
 
-  function getMaxDragX() {
-    const stageWidth = stageEl.clientWidth || 320;
-    const cardWidth = cardEl.offsetWidth || 280;
-    return stageWidth > cardWidth ? Math.max(12, (stageWidth - cardWidth) * 0.45) : 10;
+  function getDragBounds() {
+    const vw = window.innerWidth || 1200;
+    const isNarrow = vw < 860;
+    return {
+      minX: isNarrow ? -Math.min(180, vw * 0.42) : -Math.min(540, vw * 0.46),
+      maxX: isNarrow ? Math.min(180, vw * 0.42) : Math.min(260, vw * 0.22),
+      minY: -110,
+      maxY: isNarrow ? 160 : 220
+    };
   }
 
   function updateStrapGeometry() {
@@ -76,10 +81,11 @@ export function initLanyardPhysics({
 
     const endX = 170 + dxSvg;
     const endY = 120 + dySvg;
-    const cp1x = 170 + dxSvg * 0.28 - theta * 44;
-    const cp1y = 48 + dySvg * 0.25;
-    const cp2x = 170 + dxSvg * 0.78 + theta * 18;
-    const cp2y = 86 + dySvg * 0.68;
+    const sag = Math.min(48, Math.hypot(dxSvg, dySvg) * 0.14);
+    const cp1x = 170 + dxSvg * 0.24 - theta * 42;
+    const cp1y = 48 + dySvg * 0.28 + sag * 0.4;
+    const cp2x = 170 + dxSvg * 0.78 + theta * 22;
+    const cp2y = 86 + dySvg * 0.72 + sag * 0.5;
 
     const cosT = Math.cos(theta);
     const sinT = Math.sin(theta);
@@ -95,7 +101,7 @@ export function initLanyardPhysics({
     stripePaths.forEach((pathEl, index) => {
       const offset = stripeOffsets[index] ?? 0;
       const sx = 170 + offset;
-      const c1 = cp1x + offset * 0.9;
+      const c1 = cp1x + offset * 0.85;
       const c2 = cp2x + offset * cosT;
       const ex = endX + offset * cosT;
       const ey = endY + offset * sinT;
@@ -114,10 +120,10 @@ export function initLanyardPhysics({
   }
 
   function renderCardTransform() {
-    const maxDragX = getMaxDragX();
-    dragOffsetX = clamp(dragOffsetX, -maxDragX, maxDragX);
-    dragOffsetY = clamp(dragOffsetY, -18, 42);
-    theta = clamp(theta, -0.24, 0.24);
+    const bounds = getDragBounds();
+    dragOffsetX = clamp(dragOffsetX, bounds.minX, bounds.maxX);
+    dragOffsetY = clamp(dragOffsetY, bounds.minY, bounds.maxY);
+    theta = clamp(theta, -0.95, 0.95);
 
     const deg = (theta * 180) / Math.PI;
     cardEl.style.transform = `translate3d(${dragOffsetX.toFixed(2)}px, ${dragOffsetY.toFixed(2)}px, 0) rotate(${deg.toFixed(2)}deg)`;
@@ -149,9 +155,9 @@ export function initLanyardPhysics({
     lastFrameTime = now;
 
     if (!isDragging) {
-      // Damped spring-pendulum restoring forces
-      const kPos = 58;
-      const dampingPos = 9.2;
+      // Lively damped spring-pendulum restoring forces
+      const kPos = 42;
+      const dampingPos = 6.2;
       const ax = -kPos * dragOffsetX - dampingPos * vx;
       const ay = -kPos * dragOffsetY - dampingPos * vy;
 
@@ -160,9 +166,9 @@ export function initLanyardPhysics({
       dragOffsetX += vx * dt;
       dragOffsetY += vy * dt;
 
-      const kTheta = 44;
-      const dampingTheta = 6.2;
-      const alpha = -kTheta * theta - dampingTheta * omega - vx * 0.015;
+      const kTheta = 34;
+      const dampingTheta = 4.2;
+      const alpha = -kTheta * theta - dampingTheta * omega - vx * 0.012;
       omega += alpha * dt;
       theta += omega * dt;
     }
@@ -231,13 +237,16 @@ export function initLanyardPhysics({
     const dy = event.clientY - lastPointerY;
 
     totalPointerTravel += Math.hypot(dx, dy);
-    const maxDragX = getMaxDragX();
-    dragOffsetX = clamp(dragOffsetX + dx, -maxDragX, maxDragX);
-    dragOffsetY = clamp(dragOffsetY + dy * 0.65, -18, 42);
-    theta = clamp(-dragOffsetX * 0.0024 + dx * 0.004, -0.22, 0.22);
+    const bounds = getDragBounds();
+    dragOffsetX = clamp(dragOffsetX + dx, bounds.minX, bounds.maxX);
+    dragOffsetY = clamp(dragOffsetY + dy, bounds.minY, bounds.maxY);
 
-    vx = clamp(dx / dt, -900, 900);
-    vy = clamp(dy / dt, -600, 600);
+    // Natural rope-aligned hanging tilt plus flick impulse
+    const ropeAngle = -Math.atan2(dragOffsetX, 160 + Math.max(0, dragOffsetY)) * 0.65;
+    theta = clamp(ropeAngle + dx * 0.006, -0.9, 0.9);
+
+    vx = clamp(dx / dt, -1400, 1400);
+    vy = clamp(dy / dt, -1000, 1000);
 
     lastPointerX = event.clientX;
     lastPointerY = event.clientY;
@@ -274,23 +283,23 @@ export function initLanyardPhysics({
       vy = 0;
       renderCardTransform();
     } else {
-      omega = clamp(-vx * 0.005, -2.5, 2.5);
+      omega = clamp(-vx * 0.006, -5.5, 5.5);
       startLoop();
     }
   }
 
   function onCardKeydown(event) {
-    const maxDragX = getMaxDragX();
+    const bounds = getDragBounds();
     if (event.key === 'ArrowLeft') {
       event.preventDefault();
       if (prefersReducedMotion()) {
-        dragOffsetX = clamp(dragOffsetX - 12, -maxDragX, maxDragX);
-        theta = clamp(theta - 0.04, -0.2, 0.2);
+        dragOffsetX = clamp(dragOffsetX - 24, bounds.minX, bounds.maxX);
+        theta = clamp(theta - 0.08, -0.5, 0.5);
         renderCardTransform();
       } else {
-        dragOffsetX = clamp(dragOffsetX - 8, -maxDragX, maxDragX);
-        vx -= 140;
-        omega -= 1.6;
+        dragOffsetX = clamp(dragOffsetX - 24, bounds.minX, bounds.maxX);
+        vx -= 320;
+        omega -= 2.6;
         renderCardTransform();
         startLoop();
       }
@@ -300,13 +309,13 @@ export function initLanyardPhysics({
     if (event.key === 'ArrowRight') {
       event.preventDefault();
       if (prefersReducedMotion()) {
-        dragOffsetX = clamp(dragOffsetX + 12, -maxDragX, maxDragX);
-        theta = clamp(theta + 0.04, -0.2, 0.2);
+        dragOffsetX = clamp(dragOffsetX + 24, bounds.minX, bounds.maxX);
+        theta = clamp(theta + 0.08, -0.5, 0.5);
         renderCardTransform();
       } else {
-        dragOffsetX = clamp(dragOffsetX + 8, -maxDragX, maxDragX);
-        vx += 140;
-        omega += 1.6;
+        dragOffsetX = clamp(dragOffsetX + 24, bounds.minX, bounds.maxX);
+        vx += 320;
+        omega += 2.6;
         renderCardTransform();
         startLoop();
       }
@@ -365,11 +374,11 @@ export function initLanyardPhysics({
   }
 
   return {
-    nudge(angle = 0.17, velocity = -0.95) {
+    nudge(angle = 0.28, velocity = -1.6) {
       if (destroyed || prefersReducedMotion()) {
         return;
       }
-      theta = clamp(angle, -0.24, 0.24);
+      theta = clamp(angle, -0.95, 0.95);
       omega = velocity;
       lastFrameTime = performance.now();
       startLoop();
