@@ -209,6 +209,7 @@ export function initCardTilt() {
     if (!card) {
       return;
     }
+    card.style.setProperty('--reveal-delay', '0ms');
     card.classList.remove('is-tilting');
     card.style.transform = '';
     if (activeCard === card) {

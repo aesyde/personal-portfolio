@@ -355,7 +355,7 @@ export function initContactAndGuestbook({ config, soundEngine }) {
       if (!Array.isArray(parsed)) {
         throw new Error('Stored guestbook data is not an array');
       }
-      notes = parsed.map(normalizeNoteRecord).filter(Boolean);
+      notes = parsed.map(normalizeNoteRecord).filter(Boolean).slice(0, 50);
       hasStorageError = false;
     } catch {
       hasStorageError = true;
