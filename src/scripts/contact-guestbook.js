@@ -258,19 +258,30 @@ export function initContactAndGuestbook({ config, soundEngine }) {
   if (copyEmailBtn) {
     const defaultLabel = copyEmailBtn.textContent || 'Copy Email Address';
     copyEmailBtn.addEventListener('click', async () => {
-      await writeClipboard(contactEmail);
+      const copied = await writeClipboard(contactEmail);
       if (copyResetTimerId) {
         window.clearTimeout(copyResetTimerId);
       }
-      copyEmailBtn.textContent = 'Copied!';
-      if (statusEl) {
-        statusEl.textContent = '';
-        statusEl.classList.add('is-success');
-        const msg = document.createElement('p');
-        msg.textContent = `Copied ${contactEmail} to clipboard.`;
-        statusEl.appendChild(msg);
+      if (copied) {
+        copyEmailBtn.textContent = 'Copied!';
+        if (statusEl) {
+          statusEl.textContent = '';
+          statusEl.classList.add('is-success');
+          const msg = document.createElement('p');
+          msg.textContent = `Copied ${contactEmail} to clipboard.`;
+          statusEl.appendChild(msg);
+        }
+        soundEngine?.playSuccess?.();
+      } else {
+        copyEmailBtn.textContent = 'Copy Failed';
+        if (statusEl) {
+          statusEl.textContent = '';
+          statusEl.classList.remove('is-success');
+          const msg = document.createElement('p');
+          msg.textContent = `Could not copy automatically. Email: ${contactEmail}`;
+          statusEl.appendChild(msg);
+        }
       }
-      soundEngine?.playSuccess?.();
       copyResetTimerId = window.setTimeout(() => {
         copyEmailBtn.textContent = defaultLabel;
         copyResetTimerId = null;
@@ -510,7 +521,7 @@ export function initContactAndGuestbook({ config, soundEngine }) {
       };
 
       hasStorageError = false;
-      notes = [newEntry, ...notes];
+      notes = [newEntry, ...notes].slice(0, 50);
       saveGuestbookNotes(notes);
       guestbookForm.reset();
       renderGuestbook();

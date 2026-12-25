@@ -101,15 +101,23 @@ export function initNavScrollSpy({ sections, soundEngine } = {}) {
     return candidate;
   }
 
+  let scrollTicking = false;
   function handleScroll() {
-    updateScrollProgress();
-    if (performance.now() < scrollLockUntil) {
+    if (scrollTicking) {
       return;
     }
-    const nextId = resolveActiveSectionFromScroll();
-    if (nextId !== activeSectionId) {
-      setActiveSection(nextId);
-    }
+    scrollTicking = true;
+    requestAnimationFrame(() => {
+      scrollTicking = false;
+      updateScrollProgress();
+      if (performance.now() < scrollLockUntil) {
+        return;
+      }
+      const nextId = resolveActiveSectionFromScroll();
+      if (nextId !== activeSectionId) {
+        setActiveSection(nextId);
+      }
+    });
   }
 
   window.addEventListener('scroll', handleScroll, { passive: true });
@@ -117,22 +125,6 @@ export function initNavScrollSpy({ sections, soundEngine } = {}) {
     updateScrollProgress();
     updatePillIndicator(activeSectionId);
   }, { passive: true });
-
-  if (typeof IntersectionObserver === 'function' && sectionEls.length > 0) {
-    const spyObserver = new IntersectionObserver(
-      () => {
-        if (performance.now() < scrollLockUntil) {
-          return;
-        }
-        const nextId = resolveActiveSectionFromScroll();
-        if (nextId !== activeSectionId) {
-          setActiveSection(nextId);
-        }
-      },
-      { rootMargin: '-20% 0px -55% 0px', threshold: [0, 0.25] }
-    );
-    sectionEls.forEach((sec) => spyObserver.observe(sec));
-  }
 
   if (typeof ResizeObserver === 'function' && primaryNav) {
     const navResizeObserver = new ResizeObserver(() => {

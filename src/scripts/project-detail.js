@@ -64,7 +64,6 @@ export function initProjectDetail({ projects, onClose, soundEngine }) {
   const list = Array.isArray(projects) ? projects : [];
   const dialog = document.getElementById('project-detail-dialog');
   const sheet = dialog ? dialog.querySelector('.dialog-sheet') : null;
-  const backdrop = dialog ? dialog.querySelector('[data-dialog-close]') : null;
   const backBtn = document.getElementById('detail-back-btn');
   const breadcrumbEl = document.getElementById('detail-breadcrumb');
   const titleEl = document.getElementById('detail-title');
@@ -410,12 +409,6 @@ export function initProjectDetail({ projects, onClose, soundEngine }) {
   if (backBtn) {
     backBtn.addEventListener('click', () => {
       soundEngine?.playClick?.();
-      close({ updateHash: true });
-    });
-  }
-
-  if (backdrop) {
-    backdrop.addEventListener('click', () => {
       close({ updateHash: true });
     });
   }

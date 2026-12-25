@@ -203,18 +203,36 @@ export function initCardTilt() {
     return () => {};
   }
 
+  let activeCard = null;
+
+  function clearTilt(card) {
+    if (!card) {
+      return;
+    }
+    card.classList.remove('is-tilting');
+    card.style.transform = '';
+    if (activeCard === card) {
+      activeCard = null;
+    }
+  }
+
   function onPointerMove(event) {
     if (prefersReducedMotion() || event.pointerType !== 'mouse') {
       return;
     }
     const card = event.target instanceof Element ? event.target.closest('.project-card') : null;
-    if (!card) {
+    if (!card || !card.classList.contains('is-visible')) {
       return;
     }
     const rect = card.getBoundingClientRect();
     if (!rect.width || !rect.height) {
       return;
     }
+    if (activeCard && activeCard !== card) {
+      clearTilt(activeCard);
+    }
+    activeCard = card;
+    card.classList.add('is-tilting');
     const px = (event.clientX - rect.left) / rect.width - 0.5;
     const py = (event.clientY - rect.top) / rect.height - 0.5;
     const rotY = (px * 7).toFixed(2);
@@ -231,15 +249,24 @@ export function initCardTilt() {
     if (next instanceof Node && card.contains(next)) {
       return;
     }
-    card.style.transform = '';
+    clearTilt(card);
   }
 
   document.addEventListener('pointermove', onPointerMove, { passive: true });
   document.addEventListener('pointerout', onPointerOut, { passive: true });
+  const unsub = onReducedMotionChange((reduced) => {
+    if (reduced && activeCard) {
+      clearTilt(activeCard);
+    }
+  });
 
   return () => {
     document.removeEventListener('pointermove', onPointerMove);
     document.removeEventListener('pointerout', onPointerOut);
+    unsub();
+    if (activeCard) {
+      clearTilt(activeCard);
+    }
   };
 }
 

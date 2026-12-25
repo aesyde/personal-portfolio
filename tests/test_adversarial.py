@@ -318,6 +318,62 @@ def test_audio_timer_and_dynamic_reduced_motion(cdp: vp.CDPWebSocketClient, base
     ), f"Dynamic reduced-motion failed: {reduced_state}"
 
 
+def test_curtain_reveal_and_card_tilt_reset(cdp: vp.CDPWebSocketClient, base_url: str) -> None:
+    vp.set_viewport(cdp, 1440, 900, mobile=False)
+    cdp.call("Emulation.setEmulatedMedia", {
+        "features": [{"name": "prefers-reduced-motion", "value": "no-preference"}]
+    })
+    vp.navigate_and_wait(cdp, f"{base_url}/", wait_preloader=True)
+    time.sleep(0.7)
+
+    hero_state = cdp.eval_js(
+        """(() => {
+            const heroReveals = Array.from(document.querySelectorAll('#home [data-reveal]'));
+            return {
+                preloaderHidden: document.getElementById('preloader').hidden,
+                total: heroReveals.length,
+                visibleCount: heroReveals.filter((el) => el.classList.contains('is-visible')).length
+            };
+        })()""",
+        await_promise=False,
+    )
+    assert hero_state["preloaderHidden"] is True and hero_state["total"] > 0 and hero_state["visibleCount"] == hero_state["total"], (
+        f"Hero reveals did not complete after preloader curtain lift: {hero_state}"
+    )
+
+    tilt_result = cdp.eval_js(
+        """(() => {
+            const card = document.querySelector('#projects-grid .project-card');
+            if (!card) return { missing: true };
+            card.scrollIntoView({ behavior: 'instant', block: 'center' });
+            card.classList.add('is-visible');
+            const r = card.getBoundingClientRect();
+            card.dispatchEvent(new PointerEvent('pointermove', {
+                bubbles: true, pointerType: 'mouse',
+                clientX: r.left + r.width * 0.8, clientY: r.top + r.height * 0.2
+            }));
+            const duringTransform = card.style.transform;
+            const duringClass = card.classList.contains('is-tilting');
+            card.dispatchEvent(new PointerEvent('pointerout', {
+                bubbles: true, pointerType: 'mouse', relatedTarget: document.body
+            }));
+            return {
+                duringTransform,
+                duringClass,
+                afterTransform: card.style.transform,
+                afterClass: card.classList.contains('is-tilting')
+            };
+        })()""",
+        await_promise=False,
+    )
+    assert (
+        tilt_result.get("duringClass") is True
+        and "rotateX" in tilt_result.get("duringTransform", "")
+        and tilt_result.get("afterTransform") == ""
+        and tilt_result.get("afterClass") is False
+    ), f"Card tilt lifecycle failed: {tilt_result}"
+
+
 def main() -> int:
     port = vp.find_free_port()
     server = vp.ThreadingHTTPServer(("127.0.0.1", port), vp.QuietHTTPHandler)
@@ -349,6 +405,7 @@ def main() -> int:
         ("hash_routing_and_focus_trap", test_hash_routing_and_focus_trap),
         ("xss_and_corrupted_storage", test_xss_and_corrupted_storage),
         ("audio_timer_and_dynamic_reduced_motion", test_audio_timer_and_dynamic_reduced_motion),
+        ("curtain_reveal_and_card_tilt_reset", test_curtain_reveal_and_card_tilt_reset),
     ]
 
     failures = 0
