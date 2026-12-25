@@ -36,6 +36,8 @@ export function initLanyardPhysics({
     return { destroy() {} };
   }
 
+  const svgEl = document.getElementById('lanyard-svg');
+  const claspEl = document.getElementById('lanyard-clasp');
   const stripePaths = normalizeStripePaths(strapStripeEls);
   const stripeOffsets = [-10, -6, -2, 2, 6, 10];
 
@@ -67,12 +69,21 @@ export function initLanyardPhysics({
   }
 
   function updateStrapGeometry() {
-    const endX = 170 + dragOffsetX * 0.92;
-    const endY = 120 + dragOffsetY * 0.45;
-    const cp1x = 170 + dragOffsetX * 0.22 - theta * 52;
-    const cp1y = 48;
-    const cp2x = 170 + dragOffsetX * 0.72 + theta * 24;
-    const cp2y = 86 + dragOffsetY * 0.25;
+    const svgWidth = (svgEl && svgEl.clientWidth) || 340;
+    const svgScale = 340 / svgWidth;
+    const dxSvg = dragOffsetX * svgScale;
+    const dySvg = dragOffsetY * svgScale;
+
+    const endX = 170 + dxSvg;
+    const endY = 120 + dySvg;
+    const cp1x = 170 + dxSvg * 0.28 - theta * 44;
+    const cp1y = 48 + dySvg * 0.25;
+    const cp2x = 170 + dxSvg * 0.78 + theta * 18;
+    const cp2y = 86 + dySvg * 0.68;
+
+    const cosT = Math.cos(theta);
+    const sinT = Math.sin(theta);
+    const deg = (theta * 180) / Math.PI;
 
     if (strapOuterEl) {
       strapOuterEl.setAttribute(
@@ -84,14 +95,22 @@ export function initLanyardPhysics({
     stripePaths.forEach((pathEl, index) => {
       const offset = stripeOffsets[index] ?? 0;
       const sx = 170 + offset;
-      const c1 = cp1x + offset;
-      const c2 = cp2x + offset;
-      const ex = endX + offset;
+      const c1 = cp1x + offset * 0.9;
+      const c2 = cp2x + offset * cosT;
+      const ex = endX + offset * cosT;
+      const ey = endY + offset * sinT;
       pathEl.setAttribute(
         'd',
-        `M ${sx.toFixed(1)} 10 C ${c1.toFixed(1)} ${cp1y.toFixed(1)}, ${c2.toFixed(1)} ${cp2y.toFixed(1)}, ${ex.toFixed(1)} ${endY.toFixed(1)}`
+        `M ${sx.toFixed(1)} 10 C ${c1.toFixed(1)} ${cp1y.toFixed(1)}, ${c2.toFixed(1)} ${cp2y.toFixed(1)}, ${ex.toFixed(1)} ${ey.toFixed(1)}`
       );
     });
+
+    if (claspEl) {
+      claspEl.setAttribute(
+        'transform',
+        `translate(${dxSvg.toFixed(1)} ${dySvg.toFixed(1)}) rotate(${deg.toFixed(2)} 170 120)`
+      );
+    }
   }
 
   function renderCardTransform() {
