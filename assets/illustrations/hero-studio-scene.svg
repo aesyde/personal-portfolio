@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <clipPath id="hero-canvas-clip">
+      <rect width="1440" height="900"/>
+    </clipPath>
+  </defs>
+
+  <!-- Pure dark charcoal backdrop (no bottom cream wave baked in) -->
+  <rect width="1440" height="900" fill="#1E1D1B"/>
+
+  <g clip-path="url(#hero-canvas-clip)">
+    <!-- Subtle architectural drafting ticks strictly in upper-right and far corners so left/center text stays crisp -->
+    <g stroke="#2A2825" stroke-width="1.5">
+      <line x1="760" y1="0" x2="760" y2="900"/>
+      <line x1="940" y1="0" x2="940" y2="900"/>
+      <line x1="1120" y1="0" x2="1120" y2="900"/>
+      <line x1="1300" y1="0" x2="1300" y2="900"/>
+      <line x1="680" y1="180" x2="1440" y2="180"/>
+      <line x1="680" y1="360" x2="1440" y2="360"/>
+      <line x1="680" y1="540" x2="1440" y2="540"/>
+      <line x1="680" y1="720" x2="1440" y2="720"/>
+    </g>
+
+    <!-- Ambient retro vinyl orbit rings in upper-right studio quadrant -->
+    <g fill="none" stroke="#2A2825" stroke-width="3">
+      <circle cx="1220" cy="240" r="340"/>
+      <circle cx="1220" cy="240" r="295"/>
+      <circle cx="1220" cy="240" r="250"/>
+      <circle cx="1220" cy="240" r="205"/>
+    </g>
+
+    <!-- Continuous 6-stripe retro rainbow ribbon curving gracefully across upper-right and right margin -->
+    <!-- Drawn as concentric offset ribbon bands with crisp #1E1D1B ink outlines -->
+    <g fill="none" stroke-linecap="round">
+      <!-- Outer ink casing behind ribbon -->
+      <path d="M 650 -40 C 770 110, 980 60, 1100 185 C 1220 310, 1020 470, 1140 620 C 1235 738, 1380 730, 1510 680"
+            stroke="#1E1D1B" stroke-width="192"/>
+      <!-- Stripe 1: Lilac -->
+      <path d="M 650 -40 C 770 110, 980 60, 1100 185 C 1220 310, 1020 470, 1140 620 C 1235 738, 1380 730, 1510 680"
+            stroke="#9E8CE0" stroke-width="174"/>
+      <path d="M 650 -40 C 770 110, 980 60, 1100 185 C 1220 310, 1020 470, 1140 620 C 1235 738, 1380 730, 1510 680"
+            stroke="#1E1D1B" stroke-width="148"/>
+      <!-- Stripe 2: Marigold -->
+      <path d="M 650 -40 C 770 110, 980 60, 1100 185 C 1220 310, 1020 470, 1140 620 C 1235 738, 1380 730, 1510 680"
+            stroke="#F7C948" stroke-width="140"/>
+      <path d="M 650 -40 C 770 110, 980 60, 1100 185 C 1220 310, 1020 470, 1140 620 C 1235 738, 1380 730, 1510 680"
+            stroke="#1E1D1B" stroke-width="114"/>
+      <!-- Stripe 3: Tangerine -->
+      <path d="M 650 -40 C 770 110, 980 60, 1100 185 C 1220 310, 1020 470, 1140 620 C 1235 738, 1380 730, 1510 680"
+            stroke="#F28C38" stroke-width="106"/>
+      <path d="M 650 -40 C 770 110, 980 60, 1100 185 C 1220 310, 1020 470, 1140 620 C 1235 738, 1380 730, 1510 680"
+            stroke="#1E1D1B" stroke-width="80"/>
+      <!-- Stripe 4: Coral -->
+      <path d="M 650 -40 C 770 110, 980 60, 1100 185 C 1220 310, 1020 470, 1140 620 C 1235 738, 1380 730, 1510 680"
+            stroke="#E85D4A" stroke-width="72"/>
+      <path d="M 650 -40 C 770 110, 980 60, 1100 185 C 1220 310, 1020 470, 1140 620 C 1235 738, 1380 730, 1510 680"
+            stroke="#1E1D1B" stroke-width="46"/>
+      <!-- Stripe 5: Berry -->
+      <path d="M 650 -40 C 770 110, 980 60, 1100 185 C 1220 310, 1020 470, 1140 620 C 1235 738, 1380 730, 1510 680"
+            stroke="#D94E8F" stroke-width="38"/>
+      <path d="M 650 -40 C 770 110, 980 60, 1100 185 C 1220 310, 1020 470, 1140 620 C 1235 738, 1380 730, 1510 680"
+            stroke="#1E1D1B" stroke-width="16"/>
+      <!-- Stripe 6: Core Plum -->
+      <path d="M 650 -40 C 770 110, 980 60, 1100 185 C 1220 310, 1020 470, 1140 620 C 1235 738, 1380 730, 1510 680"
+            stroke="#6B4C9A" stroke-width="10"/>
+    </g>
+
+    <!-- Original Retro Drafting Compass & Protractor Motif (upper right) -->
+    <g transform="translate(1245, 135) rotate(-14)">
+      <!-- Protractor arc -->
+      <path d="M -52 28 A 52 52 0 0 1 52 28 Z" fill="#FAF5E8" stroke="#1E1D1B" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M -30 28 A 30 30 0 0 1 30 28 Z" fill="#1E1D1B"/>
+      <g stroke="#1E1D1B" stroke-width="2">
+        <line x1="0" y1="-24" x2="0" y2="-15"/>
+        <line x1="-26" y1="-16" x2="-21" y2="-9"/>
+        <line x1="26" y1="-16" x2="21" y2="-9"/>
+        <line x1="-43" y1="4" x2="-35" y2="8"/>
+        <line x1="43" y1="4" x2="35" y2="8"/>
+      </g>
+      <!-- Compass divider legs -->
+      <circle cx="0" cy="-42" r="9" fill="#F7C948" stroke="#1E1D1B" stroke-width="3"/>
+      <line x1="-4" y1="-34" x2="-32" y2="48" stroke="#1E1D1B" stroke-width="6" stroke-linecap="round"/>
+      <line x1="-4" y1="-34" x2="-32" y2="48" stroke="#F28C38" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="4" y1="-34" x2="32" y2="48" stroke="#1E1D1B" stroke-width="6" stroke-linecap="round"/>
+      <line x1="4" y1="-34" x2="32" y2="48" stroke="#F28C38" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="0" cy="-42" r="3.5" fill="#1E1D1B"/>
+    </g>
+
+    <!-- Original Vinyl Soundwave Equalizer & Concentric Disc Motif (lower right) -->
+    <g transform="translate(895, 735)">
+      <!-- Vinyl quarter-disc badge -->
+      <circle cx="0" cy="0" r="66" fill="#2A2825" stroke="#1E1D1B" stroke-width="3.5"/>
+      <circle cx="0" cy="0" r="52" fill="none" stroke="#9E8CE0" stroke-width="1.5" stroke-dasharray="18 10"/>
+      <circle cx="0" cy="0" r="39" fill="none" stroke="#F7C948" stroke-width="1.5" stroke-dasharray="14 8"/>
+      <circle cx="0" cy="0" r="24" fill="#E85D4A" stroke="#1E1D1B" stroke-width="3"/>
+      <circle cx="0" cy="0" r="7" fill="#FAF5E8" stroke="#1E1D1B" stroke-width="2.5"/>
+      <!-- Soundwave bars next to disc -->
+      <g transform="translate(84, -22)">
+        <rect x="0" y="14" width="10" height="22" rx="5" fill="#F7C948" stroke="#1E1D1B" stroke-width="2.5"/>
+        <rect x="18" y="2" width="10" height="46" rx="5" fill="#F28C38" stroke="#1E1D1B" stroke-width="2.5"/>
+        <rect x="36" y="-8" width="10" height="66" rx="5" fill="#E85D4A" stroke="#1E1D1B" stroke-width="2.5"/>
+        <rect x="54" y="6" width="10" height="38" rx="5" fill="#D94E8F" stroke="#1E1D1B" stroke-width="2.5"/>
+        <rect x="72" y="16" width="10" height="18" rx="5" fill="#9E8CE0" stroke="#1E1D1B" stroke-width="2.5"/>
+      </g>
+    </g>
+
+    <!-- Original Geometric 4-Point Sparkle Stars (positioned clear of headline text) -->
+    <g stroke="#1E1D1B" stroke-width="2.5" stroke-linejoin="round">
+      <!-- Large marigold sparkle upper-center-right -->
+      <path d="M 855 82 L 863 108 L 889 116 L 863 124 L 855 150 L 847 124 L 821 116 L 847 108 Z" fill="#F7C948"/>
+      <!-- Cream sparkle mid-right -->
+      <path d="M 1352 405 L 1358 424 L 1377 430 L 1358 436 L 1352 455 L 1346 436 L 1327 430 L 1346 424 Z" fill="#FAF5E8"/>
+      <!-- Lilac sparkle bottom-center-right -->
+      <path d="M 736 692 L 741 707 L 756 712 L 741 717 L 736 732 L 731 717 L 716 712 L 731 707 Z" fill="#9E8CE0"/>
+      <!-- Tangerine small sparkle top-right -->
+      <path d="M 1380 86 L 1384 98 L 1396 102 L 1384 106 L 1380 118 L 1376 106 L 1364 102 L 1376 98 Z" fill="#F28C38"/>
+      <!-- Subtle small cream star far left bottom margin (well below CTAs) -->
+      <path d="M 92 780 L 95 789 L 104 792 L 95 795 L 92 804 L 89 795 L 80 792 L 89 789 Z" fill="#FAF5E8"/>
+    </g>
+
+    <!-- Retro geometric registration marks in right margins -->
+    <g stroke="#FAF5E8" stroke-width="2" opacity="0.28">
+      <circle cx="1370" cy="790" r="12" fill="none"/>
+      <line x1="1352" y1="790" x2="1388" y2="790"/>
+      <line x1="1370" y1="772" x2="1370" y2="808"/>
+    </g>
+  </g>
+</svg>

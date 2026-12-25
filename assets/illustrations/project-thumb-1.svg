@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Retro modular synthesizer and grid design system illustration">
+  <!-- Background studio paper & subtle dot grid -->
+  <rect width="640" height="400" fill="#1E1D1B"/>
+  <g fill="#2A2825">
+    <circle cx="40" cy="40" r="3"/><circle cx="100" cy="40" r="3"/><circle cx="160" cy="40" r="3"/><circle cx="220" cy="40" r="3"/>
+    <circle cx="280" cy="40" r="3"/><circle cx="340" cy="40" r="3"/><circle cx="400" cy="40" r="3"/><circle cx="460" cy="40" r="3"/>
+    <circle cx="520" cy="40" r="3"/><circle cx="580" cy="40" r="3"/>
+    <circle cx="40" cy="360" r="3"/><circle cx="100" cy="360" r="3"/><circle cx="540" cy="360" r="3"/><circle cx="600" cy="360" r="3"/>
+  </g>
+
+  <!-- Main Eurorack Design System Chassis -->
+  <rect x="52" y="42" width="544" height="320" rx="18" fill="#FAF5E8" stroke="#1E1D1B" stroke-width="4"/>
+  <!-- Hard offset shadow edge -->
+  <rect x="44" y="34" width="544" height="320" rx="18" fill="#F5EFE2" stroke="#1E1D1B" stroke-width="4"/>
+
+  <!-- Left Module: Color Token Matrix -->
+  <g transform="translate(64, 54)">
+    <rect x="0" y="0" width="166" height="280" rx="12" fill="#EDE4D0" stroke="#1E1D1B" stroke-width="3"/>
+    <!-- Screw heads -->
+    <circle cx="14" cy="14" r="4" fill="#1E1D1B"/><circle cx="152" cy="14" r="4" fill="#1E1D1B"/>
+    <circle cx="14" cy="266" r="4" fill="#1E1D1B"/><circle cx="152" cy="266" r="4" fill="#1E1D1B"/>
+    <!-- Token Swatch Grid -->
+    <rect x="20" y="32" width="56" height="44" rx="8" fill="#6B4C9A" stroke="#1E1D1B" stroke-width="3"/>
+    <rect x="88" y="32" width="56" height="44" rx="8" fill="#D94E8F" stroke="#1E1D1B" stroke-width="3"/>
+    <rect x="20" y="88" width="56" height="44" rx="8" fill="#E85D4A" stroke="#1E1D1B" stroke-width="3"/>
+    <rect x="88" y="88" width="56" height="44" rx="8" fill="#F28C38" stroke="#1E1D1B" stroke-width="3"/>
+    <rect x="20" y="144" width="56" height="44" rx="8" fill="#F7C948" stroke="#1E1D1B" stroke-width="3"/>
+    <rect x="88" y="144" width="56" height="44" rx="8" fill="#9E8CE0" stroke="#1E1D1B" stroke-width="3"/>
+    <!-- Patch Jacks -->
+    <circle cx="48" cy="224" r="14" fill="#FAF5E8" stroke="#1E1D1B" stroke-width="3"/>
+    <circle cx="48" cy="224" r="6" fill="#1E1D1B"/>
+    <circle cx="116" cy="224" r="14" fill="#FAF5E8" stroke="#1E1D1B" stroke-width="3"/>
+    <circle cx="116" cy="224" r="6" fill="#1E1D1B"/>
+  </g>
+
+  <!-- Center Module: Oscilloscope & Grid Controls -->
+  <g transform="translate(244, 54)">
+    <rect x="0" y="0" width="174" height="280" rx="12" fill="#FAF5E8" stroke="#1E1D1B" stroke-width="3"/>
+    <!-- Scope screen -->
+    <rect x="16" y="22" width="142" height="104" rx="10" fill="#1E1D1B" stroke="#1E1D1B" stroke-width="3"/>
+    <!-- Scope grid -->
+    <g stroke="#2A2825" stroke-width="1.5">
+      <line x1="51" y1="22" x2="51" y2="126"/>
+      <line x1="87" y1="22" x2="87" y2="126"/>
+      <line x1="123" y1="22" x2="123" y2="126"/>
+      <line x1="16" y1="56" x2="158" y2="56"/>
+      <line x1="16" y1="92" x2="158" y2="92"/>
+    </g>
+    <!-- Sine & Square Harmonics -->
+    <path d="M 22 74 C 38 30, 56 30, 72 74 C 88 118, 106 118, 122 74 C 134 40, 146 40, 154 74"
+          fill="none" stroke="#F7C948" stroke-width="4" stroke-linecap="round"/>
+    <polyline points="22,94 42,94 42,54 78,54 78,94 114,94 114,54 148,54 148,94"
+              fill="none" stroke="#9E8CE0" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Rotary Dials -->
+    <circle cx="48" cy="166" r="20" fill="#F28C38" stroke="#1E1D1B" stroke-width="3"/>
+    <line x1="48" y1="166" x2="58" y2="152" stroke="#1E1D1B" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="126" cy="166" r="20" fill="#F7C948" stroke="#1E1D1B" stroke-width="3"/>
+    <line x1="126" y1="166" x2="114" y2="154" stroke="#1E1D1B" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Step Sequencer Pill Keys -->
+    <rect x="20" y="210" width="28" height="44" rx="6" fill="#6B4C9A" stroke="#1E1D1B" stroke-width="2.5"/>
+    <rect x="54" y="210" width="28" height="44" rx="6" fill="#E85D4A" stroke="#1E1D1B" stroke-width="2.5"/>
+    <rect x="88" y="210" width="28" height="44" rx="6" fill="#F7C948" stroke="#1E1D1B" stroke-width="2.5"/>
+    <rect x="122" y="210" width="28" height="44" rx="6" fill="#EDE4D0" stroke="#1E1D1B" stroke-width="2.5"/>
+  </g>
+
+  <!-- Right Module: Vertical Faders & Output Meter -->
+  <g transform="translate(432, 54)">
+    <rect x="0" y="0" width="136" height="280" rx="12" fill="#EDE4D0" stroke="#1E1D1B" stroke-width="3"/>
+    <!-- Fader tracks -->
+    <rect x="26" y="26" width="10" height="148" rx="5" fill="#1E1D1B"/>
+    <rect x="63" y="26" width="10" height="148" rx="5" fill="#1E1D1B"/>
+    <rect x="100" y="26" width="10" height="148" rx="5" fill="#1E1D1B"/>
+    <!-- Fader caps -->
+    <rect x="17" y="54" width="28" height="18" rx="4" fill="#E85D4A" stroke="#1E1D1B" stroke-width="2.5"/>
+    <rect x="54" y="102" width="28" height="18" rx="4" fill="#F7C948" stroke="#1E1D1B" stroke-width="2.5"/>
+    <rect x="91" y="72" width="28" height="18" rx="4" fill="#9E8CE0" stroke="#1E1D1B" stroke-width="2.5"/>
+    <!-- Output Jack & LED badge -->
+    <circle cx="42" cy="224" r="14" fill="#FAF5E8" stroke="#1E1D1B" stroke-width="3"/>
+    <circle cx="42" cy="224" r="6" fill="#1E1D1B"/>
+    <circle cx="94" cy="224" r="14" fill="#FAF5E8" stroke="#1E1D1B" stroke-width="3"/>
+    <circle cx="94" cy="224" r="6" fill="#1E1D1B"/>
+  </g>
+
+  <!-- Sweeping Patch Cables Connecting Modules -->
+  <path d="M 112 278 C 112 372, 232 372, 278 278" fill="none" stroke="#1E1D1B" stroke-width="11" stroke-linecap="round"/>
+  <path d="M 112 278 C 112 372, 232 372, 278 278" fill="none" stroke="#D94E8F" stroke-width="6" stroke-linecap="round"/>
+
+  <path d="M 180 278 C 210 385, 420 385, 474 278" fill="none" stroke="#1E1D1B" stroke-width="11" stroke-linecap="round"/>
+  <path d="M 180 278 C 210 385, 420 385, 474 278" fill="none" stroke="#F7C948" stroke-width="6" stroke-linecap="round"/>
+</svg>

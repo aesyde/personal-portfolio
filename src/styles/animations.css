@@ -1,0 +1,121 @@
+/* ==========================================================================
+   Choreographed Motion, Keyframes & Strict Reduced-Motion Overrides
+   ========================================================================== */
+
+@keyframes cursor-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dialog-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes drawer-slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Typewriter Cursor */
+.typewriter-cursor {
+  animation: cursor-blink 900ms steps(2, jump-none) infinite;
+}
+
+/* Vinyl Disc Rotation (synced to playback state) */
+.vinyl-disc.is-spinning,
+#vinyl-player.is-playing #vinyl-disc {
+  animation: vinyl-spin 4.2s linear infinite;
+}
+
+/* Scroll Reveal Choreography */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Dialog & Mobile Drawer Entrances */
+.project-detail-dialog:not([hidden]) .dialog-sheet {
+  animation: dialog-pop-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.mobile-nav-drawer:not([hidden]) {
+  animation: drawer-slide-down 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Preloader Dismiss Fade */
+.preloader.is-dismissing {
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+/* Strict Reduced-Motion Compliance */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .typewriter-cursor {
+    animation: none !important;
+    opacity: 1;
+  }
+
+  .vinyl-disc.is-spinning,
+  #vinyl-player.is-playing #vinyl-disc {
+    animation: none !important;
+  }
+
+  .lanyard-card-inner {
+    transition: none !important;
+  }
+
+  .nav-pill-indicator,
+  .tab-indicator,
+  .scroll-ribbon-progress {
+    transition: none !important;
+  }
+}

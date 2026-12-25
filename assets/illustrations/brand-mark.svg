@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Alvarez Studio TA sunburst monogram">
+  <!-- Outer offset shadow -->
+  <circle cx="34" cy="34" r="27" fill="#1E1D1B"/>
+  <!-- Outer sunburst scalloped ring -->
+  <circle cx="31" cy="31" r="27" fill="#F7C948" stroke="#1E1D1B" stroke-width="2.5"/>
+  <!-- Retro radial burst rays -->
+  <g stroke="#1E1D1B" stroke-width="2" stroke-linecap="round">
+    <line x1="31" y1="6.5" x2="31" y2="10.5"/>
+    <line x1="31" y1="51.5" x2="31" y2="55.5"/>
+    <line x1="6.5" y1="31" x2="10.5" y2="31"/>
+    <line x1="51.5" y1="31" x2="55.5" y2="31"/>
+    <line x1="13.7" y1="13.7" x2="16.5" y2="16.5"/>
+    <line x1="45.5" y1="45.5" x2="48.3" y2="48.3"/>
+    <line x1="48.3" y1="13.7" x2="45.5" y2="16.5"/>
+    <line x1="16.5" y1="45.5" x2="13.7" y2="48.3"/>
+  </g>
+  <!-- Inner plum & cream medallion -->
+  <circle cx="31" cy="31" r="19" fill="#FAF5E8" stroke="#1E1D1B" stroke-width="2.5"/>
+  <!-- Subtle rainbow horizon bar inside bottom of medallion -->
+  <clipPath id="ta-badge-clip">
+    <circle cx="31" cy="31" r="17.8"/>
+  </clipPath>
+  <g clip-path="url(#ta-badge-clip)">
+    <rect x="12" y="42" width="38" height="3" fill="#6B4C9A"/>
+    <rect x="12" y="45" width="38" height="3" fill="#E85D4A"/>
+    <rect x="12" y="48" width="38" height="3" fill="#F28C38"/>
+  </g>
+  <!-- Chunky geometric TA monogram with hard offset accent -->
+  <g fill="#1E1D1B">
+    <!-- T crossbar & stem -->
+    <path d="M16 21 H31 V26 H26 V40 H21 V26 H16 Z"/>
+    <!-- A frame -->
+    <path d="M35.5 21 H40.5 L47 40 H41.8 L40.6 36 H35.4 L34.2 40 H29 Z M36.6 31.8 H39.4 L38 26.8 Z"/>
+  </g>
+  <!-- Highlight sparkle -->
+  <path d="M46 14 L47.2 16.8 L50 18 L47.2 19.2 L46 22 L44.8 19.2 L42 18 L44.8 16.8 Z" fill="#E85D4A" stroke="#1E1D1B" stroke-width="1.2" stroke-linejoin="round"/>
+</svg>

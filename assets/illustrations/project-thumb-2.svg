@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Editorial publication spread and botanical specimen map illustration">
+  <!-- Warm cream backdrop with retro topographic contour lines -->
+  <rect width="640" height="400" fill="#6B4C9A"/>
+  <g fill="none" stroke="#9E8CE0" stroke-width="2" opacity="0.55">
+    <path d="M -20 90 C 120 40, 260 140, 420 60 C 520 10, 600 70, 660 40"/>
+    <path d="M -20 160 C 140 100, 280 210, 440 130 C 540 80, 600 140, 660 110"/>
+    <path d="M -20 280 C 130 220, 290 340, 460 250 C 550 200, 610 260, 660 230"/>
+    <path d="M -20 350 C 140 300, 310 390, 480 320 C 560 290, 610 340, 660 310"/>
+  </g>
+
+  <!-- Open Editorial Field Guide Spread -->
+  <g transform="translate(56, 44)">
+    <!-- Hard offset book shadow -->
+    <rect x="8" y="8" width="528" height="312" rx="14" fill="#1E1D1B"/>
+    <!-- Book binding cover -->
+    <rect x="0" y="0" width="528" height="312" rx="14" fill="#F28C38" stroke="#1E1D1B" stroke-width="4"/>
+    <!-- Left Page: Botanical Specimen Map -->
+    <rect x="14" y="12" width="244" height="288" rx="6" fill="#FAF5E8" stroke="#1E1D1B" stroke-width="3"/>
+    <!-- Right Page: Specimen Plate & Index -->
+    <rect x="270" y="12" width="244" height="288" rx="6" fill="#F5EFE2" stroke="#1E1D1B" stroke-width="3"/>
+
+    <!-- Left Page Content: Topographic Field Grid & Compass -->
+    <rect x="28" y="26" width="216" height="176" rx="8" fill="#EDE4D0" stroke="#1E1D1B" stroke-width="2.5"/>
+    <g stroke="#1E1D1B" stroke-width="1.5" opacity="0.22">
+      <line x1="28" y1="70" x2="244" y2="70"/>
+      <line x1="28" y1="114" x2="244" y2="114"/>
+      <line x1="28" y1="158" x2="244" y2="158"/>
+      <line x1="82" y1="26" x2="82" y2="202"/>
+      <line x1="136" y1="26" x2="136" y2="202"/>
+      <line x1="190" y1="26" x2="190" y2="202"/>
+    </g>
+    <!-- Elevation contour rings & specimen route -->
+    <path d="M 48 164 C 76 112, 128 148, 166 96 C 190 64, 214 78, 224 54" fill="none" stroke="#E85D4A" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="82" cy="128" r="8" fill="#F7C948" stroke="#1E1D1B" stroke-width="2.5"/>
+    <circle cx="166" cy="96" r="8" fill="#6B4C9A" stroke="#1E1D1B" stroke-width="2.5"/>
+    <circle cx="212" cy="64" r="10" fill="#D94E8F" stroke="#1E1D1B" stroke-width="2.5"/>
+    <!-- Mini Compass Rose -->
+    <g transform="translate(60, 60)">
+      <circle cx="0" cy="0" r="18" fill="#FAF5E8" stroke="#1E1D1B" stroke-width="2.5"/>
+      <path d="M 0 -13 L 4 -2 L 13 0 L 4 2 L 0 13 L -4 2 L -13 0 L -4 -2 Z" fill="#1E1D1B"/>
+      <circle cx="0" cy="0" r="3" fill="#F7C948"/>
+    </g>
+    <!-- Editorial Caption Lines on Left Page -->
+    <rect x="28" y="218" width="120" height="14" rx="4" fill="#1E1D1B"/>
+    <rect x="28" y="242" width="216" height="8" rx="4" fill="#524D44" opacity="0.45"/>
+    <rect x="28" y="258" width="184" height="8" rx="4" fill="#524D44" opacity="0.45"/>
+    <rect x="28" y="274" width="142" height="8" rx="4" fill="#524D44" opacity="0.45"/>
+
+    <!-- Right Page Content: Framed Stylized Fern / Ginkgo Botanical Specimen -->
+    <rect x="286" y="26" width="212" height="196" rx="8" fill="#FAF5E8" stroke="#1E1D1B" stroke-width="2.5"/>
+    <!-- Stylized Ginkgo and Fern Specimen Stem -->
+    <path d="M 392 204 C 392 156, 386 112, 396 68" fill="none" stroke="#1E1D1B" stroke-width="4" stroke-linecap="round"/>
+    <!-- Fan-shaped ginkgo leaves -->
+    <path d="M 392 132 C 350 116, 326 84, 344 58 C 362 72, 378 92, 392 132 Z" fill="#F7C948" stroke="#1E1D1B" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M 394 118 C 430 98, 456 68, 444 46 C 424 58, 408 82, 394 118 Z" fill="#E85D4A" stroke="#1E1D1B" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M 390 166 C 354 162, 328 144, 336 122 C 356 128, 374 144, 390 166 Z" fill="#9E8CE0" stroke="#1E1D1B" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M 394 160 C 426 154, 452 138, 448 116 C 428 122, 410 138, 394 160 Z" fill="#6B4C9A" stroke="#1E1D1B" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Specimen Index Swatches -->
+    <rect x="286" y="236" width="44" height="44" rx="8" fill="#6B4C9A" stroke="#1E1D1B" stroke-width="2.5"/>
+    <rect x="342" y="236" width="44" height="44" rx="8" fill="#E85D4A" stroke="#1E1D1B" stroke-width="2.5"/>
+    <rect x="398" y="236" width="44" height="44" rx="8" fill="#F7C948" stroke="#1E1D1B" stroke-width="2.5"/>
+    <rect x="454" y="236" width="44" height="44" rx="8" fill="#9E8CE0" stroke="#1E1D1B" stroke-width="2.5"/>
+  </g>
+</svg>

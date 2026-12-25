@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Tactile audio cassette and vinyl sequencer interface illustration">
+  <!-- Rich coral & charcoal studio deck background -->
+  <rect width="640" height="400" fill="#E85D4A"/>
+  <!-- Diagonal halftone stripe accent -->
+  <rect x="-40" y="250" width="720" height="24" fill="#F28C38" stroke="#1E1D1B" stroke-width="3"/>
+  <rect x="-40" y="274" width="720" height="24" fill="#F7C948" stroke="#1E1D1B" stroke-width="3"/>
+  <rect x="-40" y="298" width="720" height="110" fill="#1E1D1B"/>
+
+  <!-- Partially tucked Vinyl LP peeking behind cassette deck -->
+  <g transform="translate(465, 132)">
+    <circle cx="0" cy="0" r="102" fill="#2A2825" stroke="#1E1D1B" stroke-width="4"/>
+    <circle cx="0" cy="0" r="82" fill="none" stroke="#9E8CE0" stroke-width="1.8" opacity="0.65"/>
+    <circle cx="0" cy="0" r="64" fill="none" stroke="#FAF5E8" stroke-width="1.5" opacity="0.35"/>
+    <circle cx="0" cy="0" r="36" fill="#F7C948" stroke="#1E1D1B" stroke-width="3"/>
+    <circle cx="0" cy="0" r="9" fill="#FAF5E8" stroke="#1E1D1B" stroke-width="2.5"/>
+  </g>
+
+  <!-- Tactile Retro Cassette Shell -->
+  <g transform="translate(68, 56)">
+    <!-- Hard offset shadow -->
+    <rect x="8" y="8" width="406" height="248" rx="20" fill="#1E1D1B"/>
+    <!-- Cassette body -->
+    <rect x="0" y="0" width="406" height="248" rx="20" fill="#FAF5E8" stroke="#1E1D1B" stroke-width="4"/>
+    <!-- Corner screws -->
+    <circle cx="20" cy="20" r="6" fill="#EDE4D0" stroke="#1E1D1B" stroke-width="2"/>
+    <circle cx="386" cy="20" r="6" fill="#EDE4D0" stroke="#1E1D1B" stroke-width="2"/>
+    <circle cx="20" cy="228" r="6" fill="#EDE4D0" stroke="#1E1D1B" stroke-width="2"/>
+    <circle cx="386" cy="228" r="6" fill="#EDE4D0" stroke="#1E1D1B" stroke-width="2"/>
+
+    <!-- Striped Retro Cassette Label -->
+    <rect x="28" y="24" width="350" height="148" rx="12" fill="#F5EFE2" stroke="#1E1D1B" stroke-width="3"/>
+    <path d="M 28 52 H 378" stroke="#1E1D1B" stroke-width="2.5"/>
+    <rect x="30" y="54" width="346" height="16" fill="#6B4C9A"/>
+    <rect x="30" y="70" width="346" height="16" fill="#D94E8F"/>
+    <rect x="30" y="86" width="346" height="16" fill="#F28C38"/>
+    <rect x="30" y="102" width="346" height="16" fill="#F7C948"/>
+    <!-- Side A Pill Badge -->
+    <rect x="44" y="31" width="38" height="16" rx="8" fill="#1E1D1B"/>
+    <rect x="94" y="35" width="164" height="8" rx="4" fill="#1E1D1B" opacity="0.25"/>
+
+    <!-- Cassette Tape Window -->
+    <rect x="76" y="74" width="254" height="68" rx="34" fill="#1E1D1B" stroke="#1E1D1B" stroke-width="3"/>
+    <!-- Left Spool -->
+    <circle cx="122" cy="108" r="24" fill="#FAF5E8" stroke="#1E1D1B" stroke-width="2.5"/>
+    <circle cx="122" cy="108" r="10" fill="#E85D4A" stroke="#1E1D1B" stroke-width="2"/>
+    <g stroke="#1E1D1B" stroke-width="3" stroke-linecap="round">
+      <line x1="122" y1="88" x2="122" y2="96"/>
+      <line x1="122" y1="120" x2="122" y2="128"/>
+      <line x1="102" y1="108" x2="110" y2="108"/>
+      <line x1="134" y1="108" x2="142" y2="108"/>
+    </g>
+    <!-- Right Spool -->
+    <circle cx="284" cy="108" r="24" fill="#FAF5E8" stroke="#1E1D1B" stroke-width="2.5"/>
+    <circle cx="284" cy="108" r="10" fill="#9E8CE0" stroke="#1E1D1B" stroke-width="2"/>
+    <g stroke="#1E1D1B" stroke-width="3" stroke-linecap="round">
+      <line x1="284" y1="88" x2="284" y2="96"/>
+      <line x1="284" y1="120" x2="284" y2="128"/>
+      <line x1="264" y1="108" x2="272" y2="108"/>
+      <line x1="296" y1="108" x2="304" y2="108"/>
+    </g>
+    <!-- Visible tape ribbon inside window -->
+    <rect x="158" y="88" width="90" height="40" rx="6" fill="#2A2825" stroke="#FAF5E8" stroke-width="2"/>
+    <line x1="166" y1="108" x2="240" y2="108" stroke="#F7C948" stroke-width="3" stroke-dasharray="10 6"/>
+
+    <!-- Bottom Trapezoid Tape Bridge -->
+    <polygon points="82,248 106,192 300,192 324,248" fill="#EDE4D0" stroke="#1E1D1B" stroke-width="3"/>
+    <circle cx="136" cy="222" r="9" fill="#1E1D1B"/>
+    <circle cx="270" cy="222" r="9" fill="#1E1D1B"/>
+    <rect x="176" y="212" width="54" height="18" rx="4" fill="#6B4C9A" stroke="#1E1D1B" stroke-width="2.5"/>
+  </g>
+
+  <!-- Tactile Transport Controls & Live Sequencer Bar (bottom right foreground) -->
+  <g transform="translate(360, 294)">
+    <rect x="5" y="5" width="232" height="72" rx="14" fill="#1E1D1B"/>
+    <rect x="0" y="0" width="232" height="72" rx="14" fill="#FAF5E8" stroke="#1E1D1B" stroke-width="3.5"/>
+    <!-- Play Button -->
+    <rect x="16" y="16" width="44" height="40" rx="8" fill="#F7C948" stroke="#1E1D1B" stroke-width="2.5"/>
+    <polygon points="32,26 32,46 48,36" fill="#1E1D1B"/>
+    <!-- Record Dot Button -->
+    <rect x="70" y="16" width="44" height="40" rx="8" fill="#E85D4A" stroke="#1E1D1B" stroke-width="2.5"/>
+    <circle cx="92" cy="36" r="9" fill="#FAF5E8" stroke="#1E1D1B" stroke-width="2.5"/>
+    <!-- Sequencer Equalizer Bars -->
+    <rect x="130" y="34" width="12" height="22" rx="3" fill="#6B4C9A" stroke="#1E1D1B" stroke-width="2"/>
+    <rect x="148" y="22" width="12" height="34" rx="3" fill="#D94E8F" stroke="#1E1D1B" stroke-width="2"/>
+    <rect x="166" y="16" width="12" height="40" rx="3" fill="#F28C38" stroke="#1E1D1B" stroke-width="2"/>
+    <rect x="184" y="28" width="12" height="28" rx="3" fill="#9E8CE0" stroke="#1E1D1B" stroke-width="2"/>
+    <rect x="202" y="20" width="12" height="36" rx="3" fill="#F7C948" stroke="#1E1D1B" stroke-width="2"/>
+  </g>
+</svg>

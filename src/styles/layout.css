@@ -1,0 +1,341 @@
+/* ==========================================================================
+   Responsive Page Structure, Grids & Multi-Breakpoint Reflow
+   Targets: 1440px, 1024px, 820px, 640px, 375px, 320px (zero horizontal overflow)
+   ========================================================================== */
+
+.container {
+  width: min(100% - (var(--gutter) * 2), var(--container-max));
+  margin-inline: auto;
+  min-width: 0;
+}
+
+.section-band {
+  position: relative;
+  padding-block: var(--space-section-y);
+  overflow-x: clip;
+}
+
+.section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+  max-width: 64ch;
+}
+
+.section-lead {
+  font-size: clamp(1rem, 1.35vw, 1.125rem);
+  color: var(--ink-muted);
+  line-height: 1.65;
+}
+
+/* --------------------------------------------------------------------------
+   1. Hero Band (#home)
+   -------------------------------------------------------------------------- */
+
+.hero-section {
+  position: relative;
+  background-color: var(--bg-charcoal);
+  color: var(--cream-primary);
+  overflow-x: clip;
+  padding-top: clamp(5.75rem, 10vw, 7.5rem);
+  padding-bottom: clamp(6rem, 12vw, 9.25rem);
+}
+
+#hero-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.92;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#hero-wave-divider {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  width: 100%;
+  height: clamp(56px, 8.5vw, 120px);
+  object-fit: cover;
+  object-position: top center;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  align-items: center;
+  gap: clamp(2rem, 4vw, 3.5rem);
+}
+
+.hero-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.1rem;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.875rem;
+  width: 100%;
+  margin-top: 0.35rem;
+}
+
+.hero-social-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 0.25rem;
+}
+
+.hero-pass-column {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#lanyard-stage {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  margin-inline: auto;
+  overflow-x: clip;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* --------------------------------------------------------------------------
+   2. About, Atelier Split & Timeline (#about)
+   -------------------------------------------------------------------------- */
+
+.about-section {
+  background-color: var(--bg-cream);
+  color: var(--ink-primary);
+}
+
+.about-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(1.75rem, 4vw, 3.25rem);
+  align-items: start;
+}
+
+.about-story-col,
+.about-media-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.about-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.875rem;
+  margin-top: 0.25rem;
+}
+
+.timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  margin-top: clamp(2.25rem, 4.5vw, 3.5rem);
+}
+
+.timeline-grid > * {
+  min-width: 0;
+}
+
+/* --------------------------------------------------------------------------
+   3. Tabbed Showcase (#work)
+   -------------------------------------------------------------------------- */
+
+.work-section {
+  background-color: var(--bg-cream);
+  color: var(--ink-primary);
+  border-top: 2px solid rgba(30, 29, 27, 0.1);
+}
+
+.showcase-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.toolkit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.credentials-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.recognition-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.projects-grid > *,
+.toolkit-grid > *,
+.credentials-grid > *,
+.recognition-grid > * {
+  min-width: 0;
+}
+
+/* --------------------------------------------------------------------------
+   4. Contact & Studio Guestbook (#contact)
+   -------------------------------------------------------------------------- */
+
+.contact-section {
+  background-color: var(--bg-cream);
+  color: var(--ink-primary);
+  border-top: 2px solid rgba(30, 29, 27, 0.1);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(1.5rem, 3.5vw, 2.75rem);
+  align-items: start;
+}
+
+.contact-grid > * {
+  min-width: 0;
+}
+
+/* --------------------------------------------------------------------------
+   5. Footer (#site-footer)
+   -------------------------------------------------------------------------- */
+
+.site-footer {
+  background-color: var(--bg-charcoal);
+  color: var(--cream-primary);
+  padding-block: clamp(2.25rem, 4vw, 3.25rem);
+  overflow-x: clip;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+}
+
+/* --------------------------------------------------------------------------
+   6. Continuous Multi-Breakpoint Reflow (Tablet -> Small Laptop -> Mobile)
+   -------------------------------------------------------------------------- */
+
+/* Tablet & Small Laptop (640px .. 1023px) */
+@media (max-width: 1023px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 1.75rem;
+  }
+
+  .toolkit-grid,
+  .recognition-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Medium Reflow Breakpoint where 2-col splits tighten (<= 860px) */
+@media (max-width: 860px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem;
+  }
+
+  .about-split,
+  .timeline-grid,
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #lanyard-stage {
+    max-width: 310px;
+  }
+}
+
+/* Small Tablet -> Large Phone Transition (<= 680px) */
+@media (max-width: 680px) {
+  .projects-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Mobile Layout (<= 639px, verified down to 375px and 320px) */
+@media (max-width: 639px) {
+  .section-band {
+    padding-block: 2.75rem;
+  }
+
+  .hero-section {
+    padding-top: 5.25rem;
+    padding-bottom: 5.5rem;
+  }
+
+  .hero-cta-row,
+  .about-cta-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-cta-row > a,
+  .hero-cta-row > button,
+  .about-cta-row > a,
+  .about-cta-row > button {
+    width: 100%;
+    min-height: 48px;
+    justify-content: center;
+  }
+
+  .showcase-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .toolkit-grid,
+  .credentials-grid,
+  .recognition-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #lanyard-stage {
+    max-width: 280px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Theo Alvarez | Creative Technologist &amp; Product Illustrator</title>
+  <meta name="description" content="Interactive portfolio of Theo Alvarez: design systems, tactile web apps, and retro-inspired motion craft.">
+  <link rel="icon" type="image/svg+xml" href="assets/illustrations/brand-mark.svg">
+  <link rel="stylesheet" href="src/styles/tokens.css">
+  <link rel="stylesheet" href="src/styles/base.css">
+  <link rel="stylesheet" href="src/styles/layout.css">
+  <link rel="stylesheet" href="src/styles/components.css">
+  <link rel="stylesheet" href="src/styles/animations.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Preloader Boot Curtain -->
+  <div id="preloader" class="preloader" role="status" aria-live="polite" aria-label="Loading studio portfolio" aria-hidden="false">
+    <div class="preloader-card">
+      <div class="preloader-brand">
+        <img src="assets/illustrations/brand-mark.svg" width="52" height="52" alt="">
+        <div>
+          <p class="preloader-title">Alvarez Studio</p>
+          <p class="preloader-subtitle">Booting Analog Interface</p>
+        </div>
+      </div>
+      <div class="preloader-meter-row">
+        <span class="preloader-label">Tape Calibration</span>
+        <span id="preloader-percent" class="preloader-percent">0%</span>
+      </div>
+      <div class="preloader-track" aria-hidden="true">
+        <div id="preloader-bar" class="preloader-bar"></div>
+      </div>
+      <div class="preloader-actions">
+        <button type="button" id="preloader-skip" class="retro-btn retro-btn--secondary preloader-skip">Skip Intro</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Scroll Progress Rainbow Ribbon -->
+  <div class="scroll-ribbon-track" aria-hidden="true">
+    <div id="scroll-ribbon-progress" class="scroll-ribbon-progress"></div>
+  </div>
+
+  <!-- Floating Pill Navigation Header -->
+  <header id="site-header" class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="#home">
+        <img src="assets/illustrations/brand-mark.svg" width="38" height="38" alt="Alvarez Studio monogram">
+        <span id="brand-name" class="brand-name">Alvarez Studio</span>
+      </a>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+        <div id="nav-pill-indicator" class="nav-pill-indicator" aria-hidden="true"></div>
+        <ul id="nav-links" class="nav-links">
+          <li><a class="nav-link is-active" href="#home" data-nav-link="home" aria-current="page">Home</a></li>
+          <li><a class="nav-link" href="#about" data-nav-link="about">About</a></li>
+          <li><a class="nav-link" href="#work" data-nav-link="work">Work</a></li>
+          <li><a class="nav-link" href="#contact" data-nav-link="contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <button type="button" id="sound-toggle" class="sound-toggle" aria-pressed="false" aria-label="Toggle UI sound effects">
+          <span class="sound-toggle-icon" aria-hidden="true">SFX</span>
+          <span class="sound-toggle-label">Off</span>
+        </button>
+        <button type="button" id="mobile-menu-toggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer">
+          Menu
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-nav-drawer" class="mobile-nav-drawer" hidden>
+      <nav class="mobile-nav-panel" aria-label="Mobile navigation">
+        <ul id="mobile-nav-links" class="mobile-nav-links">
+          <li><a class="mobile-nav-link is-active" href="#home" data-nav-link="home" aria-current="page">Home</a></li>
+          <li><a class="mobile-nav-link" href="#about" data-nav-link="about">About</a></li>
+          <li><a class="mobile-nav-link" href="#work" data-nav-link="work">Work</a></li>
+          <li><a class="mobile-nav-link" href="#contact" data-nav-link="contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. Hero Section -->
+    <section id="home" class="hero-section" data-section="home" aria-labelledby="hero-headline">
+      <img id="hero-backdrop" src="assets/illustrations/hero-studio-scene.svg" fetchpriority="high" width="1440" height="900" alt="">
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p id="hero-availability" class="hero-availability" data-reveal>Open for Q2 studio collaborations</p>
+          <p id="hero-greeting" class="hero-greeting" data-reveal>Hello, I am Theo Alvarez</p>
+          <h1 id="hero-headline" class="hero-headline" data-reveal>Crafted Interfaces With Analog Soul</h1>
+          <p class="hero-role-line" data-reveal>
+            <span class="hero-role-label">Focus:</span>
+            <span id="typewriter-role" class="typewriter-role">Creative Technologist</span>
+            <span class="typewriter-cursor" aria-hidden="true"></span>
+          </p>
+          <p id="hero-bio" class="hero-bio" data-reveal>
+            I design and build expressive web applications, modular design systems, and vector motion craft from Portland, Oregon. Every release pairs clear engineering with warm analog character.
+          </p>
+          <div id="hero-ctas" class="hero-cta-row" data-reveal>
+            <a class="retro-btn retro-btn--primary" href="#work">Browse Selected Work</a>
+            <a class="retro-btn retro-btn--secondary" href="#contact">Start a Conversation</a>
+          </div>
+          <div id="hero-socials" class="hero-social-row" data-reveal></div>
+        </div>
+
+        <div class="hero-pass-column">
+          <div id="lanyard-stage" class="lanyard-stage" data-reveal>
+            <svg id="lanyard-svg" class="lanyard-svg" viewBox="0 0 340 132" width="340" height="132" aria-hidden="true">
+              <circle cx="170" cy="10" r="7" fill="#F7C948" stroke="#1E1D1B" stroke-width="2.5"></circle>
+              <path id="lanyard-strap-outer" d="M 170 10 C 170 48, 170 84, 170 120" fill="none" stroke="#1E1D1B" stroke-width="32" stroke-linecap="round"></path>
+              <g id="lanyard-strap-stripes">
+                <path data-stripe-index="0" d="M 160 10 C 160 48, 160 84, 160 120" fill="none" stroke="#6B4C9A" stroke-width="4.5" stroke-linecap="round"></path>
+                <path data-stripe-index="1" d="M 164 10 C 164 48, 164 84, 164 120" fill="none" stroke="#D94E8F" stroke-width="4.5" stroke-linecap="round"></path>
+                <path data-stripe-index="2" d="M 168 10 C 168 48, 168 84, 168 120" fill="none" stroke="#E85D4A" stroke-width="4.5" stroke-linecap="round"></path>
+                <path data-stripe-index="3" d="M 172 10 C 172 48, 172 84, 172 120" fill="none" stroke="#F28C38" stroke-width="4.5" stroke-linecap="round"></path>
+                <path data-stripe-index="4" d="M 176 10 C 176 48, 176 84, 176 120" fill="none" stroke="#F7C948" stroke-width="4.5" stroke-linecap="round"></path>
+                <path data-stripe-index="5" d="M 180 10 C 180 48, 180 84, 180 120" fill="none" stroke="#9E8CE0" stroke-width="4.5" stroke-linecap="round"></path>
+              </g>
+              <rect x="154" y="114" width="32" height="14" rx="5" fill="#EDE4D0" stroke="#1E1D1B" stroke-width="2.5"></rect>
+            </svg>
+
+            <div id="lanyard-card" class="lanyard-card" role="region" aria-label="Interactive studio pass" tabindex="0">
+              <div class="lanyard-card-inner">
+                <div class="lanyard-face lanyard-face--front">
+                  <div class="lanyard-slot-punch" aria-hidden="true"></div>
+                  <div class="lanyard-top-meta">
+                    <span id="lanyard-pass-number" class="lanyard-pass-number">STUDIO PASS #042</span>
+                    <span class="lanyard-badge-tag">ALL ACCESS</span>
+                  </div>
+                  <div class="lanyard-portrait-frame">
+                    <img id="lanyard-portrait" src="assets/illustrations/owner-badge-portrait.svg" width="240" height="240" alt="Illustrated portrait of Theo Alvarez">
+                  </div>
+                  <div class="lanyard-identity">
+                    <p class="lanyard-owner-name">Theo Alvarez</p>
+                    <p id="lanyard-pass-role" class="lanyard-pass-role">Design + Code</p>
+                  </div>
+                  <div class="lanyard-rainbow-bar" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+
+                <div class="lanyard-face lanyard-face--back">
+                  <div class="lanyard-slot-punch" aria-hidden="true"></div>
+                  <div class="lanyard-back-header">
+                    <p class="lanyard-back-kicker">Studio Credentials</p>
+                    <p class="lanyard-back-title">Alvarez Studio</p>
+                  </div>
+                  <dl id="lanyard-specs" class="lanyard-specs">
+                    <div class="lanyard-spec-row">
+                      <dt>Base</dt>
+                      <dd>Portland, OR</dd>
+                    </div>
+                    <div class="lanyard-spec-row">
+                      <dt>Focus</dt>
+                      <dd>Interactive Web &amp; SVG</dd>
+                    </div>
+                    <div class="lanyard-spec-row">
+                      <dt>Stack</dt>
+                      <dd>HTML, CSS, Vanilla ES, Canvas</dd>
+                    </div>
+                    <div class="lanyard-spec-row">
+                      <dt>Status</dt>
+                      <dd>Accepting Select Projects</dd>
+                    </div>
+                  </dl>
+                  <p class="lanyard-back-hint">Drag pass or press Left / Right arrows to swing.</p>
+                </div>
+              </div>
+
+              <div class="lanyard-card-controls">
+                <button type="button" id="lanyard-flip-btn" class="retro-btn retro-btn--secondary lanyard-flip-btn" aria-pressed="false">
+                  Flip Studio Pass
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <img id="hero-wave-divider" src="assets/illustrations/hero-wave-divider.svg" width="1440" height="120" alt="">
+    </section>
+
+    <!-- 2. About, Timeline & Vinyl Studio Player -->
+    <section id="about" class="section-band about-section" data-section="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="about-split">
+          <div id="about-story" class="about-story-col" data-reveal>
+            <p class="section-kicker">About the Studio</p>
+            <h2 id="about-heading">Building Tactile Software That Feels Human</h2>
+            <div id="about-paragraphs" class="about-paragraphs">
+              <p>I started drawing poster layouts on drafting paper before writing my first CSS stylesheet, and that mix of illustration and front-end architecture still shapes every interface I ship.</p>
+              <p>At Alvarez Studio, I partner with product teams and cultural organizations to build durable component libraries, responsive storytelling sites, and accessible interactive tools.</p>
+            </div>
+            <div id="about-ctas" class="about-cta-row">
+              <a class="retro-btn retro-btn--primary" href="#work">Jump to Case Studies</a>
+              <a class="retro-btn retro-btn--secondary" href="#contact">Send a Studio Note</a>
+            </div>
+          </div>
+
+          <div class="about-media-col" data-reveal>
+            <figure class="atelier-frame">
+              <img id="about-illustration" src="assets/illustrations/about-atelier-scene.svg" width="560" height="440" loading="lazy" alt="Illustrated drafting desk with analog synthesizer, coffee cup, and sketchbook">
+            </figure>
+            <div id="vinyl-player"></div>
+          </div>
+        </div>
+
+        <div class="timeline-grid">
+          <div class="timeline-panel" data-reveal>
+            <h3 class="timeline-panel-title">Experience</h3>
+            <ol id="timeline-experience" class="timeline-list"></ol>
+          </div>
+          <div class="timeline-panel" data-reveal>
+            <h3 class="timeline-panel-title">Education</h3>
+            <ol id="timeline-education" class="timeline-list"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Tabbed Showcase -->
+    <section id="work" class="section-band work-section" data-section="work" aria-labelledby="work-heading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <p class="section-kicker">Selected Archive</p>
+          <h2 id="work-heading">Projects, Toolkit &amp; Recognition</h2>
+          <p class="section-lead">Browse full interactive case studies, inspect the studio toolkit, or review formal credentials and honors.</p>
+        </div>
+
+        <div class="showcase-tabs-wrap" data-reveal>
+          <div id="showcase-tabs" class="showcase-tabs" role="tablist" aria-label="Portfolio showcase sections">
+            <div id="tab-indicator" class="tab-indicator" aria-hidden="true"></div>
+            <button type="button" role="tab" id="tab-projects" class="showcase-tab is-active" data-tab="projects" aria-selected="true" aria-controls="panel-projects" tabindex="0">Projects</button>
+            <button type="button" role="tab" id="tab-toolkit" class="showcase-tab" data-tab="toolkit" aria-selected="false" aria-controls="panel-toolkit" tabindex="-1">Toolkit</button>
+            <button type="button" role="tab" id="tab-credentials" class="showcase-tab" data-tab="credentials" aria-selected="false" aria-controls="panel-credentials" tabindex="-1">Credentials</button>
+            <button type="button" role="tab" id="tab-recognition" class="showcase-tab" data-tab="recognition" aria-selected="false" aria-controls="panel-recognition" tabindex="-1">Recognition</button>
+          </div>
+        </div>
+
+        <div id="panel-projects" class="showcase-panel" role="tabpanel" tabindex="0" aria-labelledby="tab-projects">
+          <div class="showcase-toolbar">
+            <div id="project-filters" class="project-filters" role="group" aria-label="Filter projects by category">
+              <button type="button" class="filter-pill is-active" data-filter="All" aria-pressed="true">All</button>
+              <button type="button" class="filter-pill" data-filter="Interactive Web" aria-pressed="false">Interactive Web</button>
+              <button type="button" class="filter-pill" data-filter="Design Systems" aria-pressed="false">Design Systems</button>
+              <button type="button" class="filter-pill" data-filter="Motion &amp; SVG" aria-pressed="false">Motion &amp; SVG</button>
+            </div>
+            <div class="search-field">
+              <label for="project-search" class="search-label">Search Projects</label>
+              <input id="project-search" class="search-input" type="search" placeholder="Search title, client, or stack..." autocomplete="off">
+            </div>
+          </div>
+
+          <div id="projects-grid" class="projects-grid"></div>
+
+          <div id="projects-empty" class="empty-state-box" hidden>
+            <p class="empty-state-title">No matching case studies found</p>
+            <p class="empty-state-desc">No projects match your current category or search keyword. Reset the filter to view the full archive.</p>
+            <button type="button" id="projects-reset-btn" class="retro-btn retro-btn--secondary">Reset Filter</button>
+          </div>
+        </div>
+
+        <div id="panel-toolkit" class="showcase-panel" role="tabpanel" tabindex="0" aria-labelledby="tab-toolkit" hidden></div>
+        <div id="panel-credentials" class="showcase-panel" role="tabpanel" tabindex="0" aria-labelledby="tab-credentials" hidden></div>
+        <div id="panel-recognition" class="showcase-panel" role="tabpanel" tabindex="0" aria-labelledby="tab-recognition" hidden></div>
+      </div>
+    </section>
+
+    <!-- 4. Contact & Studio Guestbook -->
+    <section id="contact" class="section-band contact-section" data-section="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <p class="section-kicker">Direct Line</p>
+          <h2 id="contact-heading">Start a Studio Conversation</h2>
+          <p class="section-lead">Use the inquiry form for project collaborations, copy the direct address, or leave a note in the studio guestbook.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-panel" data-reveal>
+            <h3 class="panel-heading">Send a Direct Message</h3>
+            <form id="contact-form" class="retro-form" novalidate>
+              <div class="form-field">
+                <label for="contact-name" class="form-label">Your Name</label>
+                <input id="contact-name" class="form-input" name="name" type="text" placeholder="Your Name" required autocomplete="name">
+                <p id="error-name" class="field-error" hidden></p>
+              </div>
+
+              <div class="form-field">
+                <label for="contact-email" class="form-label">Email Address</label>
+                <input id="contact-email" class="form-input" name="email" type="email" placeholder="email@example.com" required autocomplete="email">
+                <p id="error-email" class="field-error" hidden></p>
+              </div>
+
+              <div class="form-field">
+                <label for="contact-message" class="form-label">Project Details</label>
+                <textarea id="contact-message" class="form-textarea" name="message" rows="4" placeholder="Share scope, timeline, or ideas for your project..." required></textarea>
+                <p id="error-message" class="field-error" hidden></p>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" id="contact-submit" class="retro-btn retro-btn--primary">Send Studio Message</button>
+                <button type="button" id="copy-email-btn" class="retro-btn retro-btn--secondary">Copy Email Address</button>
+              </div>
+
+              <div id="contact-status" class="form-status" role="status" aria-live="polite"></div>
+            </form>
+
+            <div class="contact-socials-wrap">
+              <h4 class="socials-heading">Studio Channels</h4>
+              <div id="contact-socials" class="contact-socials-grid"></div>
+            </div>
+          </div>
+
+          <div class="guestbook-panel" data-reveal>
+            <div class="guestbook-header">
+              <h3 class="panel-heading">Studio Guestbook</h3>
+              <p class="guestbook-intro">Leave a note in your browser's local guestbook. Starter entries are labeled Sample Note.</p>
+            </div>
+
+            <form id="guestbook-form" class="retro-form" novalidate>
+              <div class="form-field">
+                <label for="guestbook-author" class="form-label">Your Name</label>
+                <input id="guestbook-author" class="form-input" name="author" type="text" placeholder="Your Name" maxlength="60" required>
+              </div>
+
+              <div class="form-field">
+                <label for="guestbook-note" class="form-label">Studio Note</label>
+                <textarea id="guestbook-note" class="form-textarea" name="note" rows="3" placeholder="Drop your guestbook note here..." maxlength="240" required></textarea>
+              </div>
+
+              <p id="guestbook-error" class="field-error" hidden></p>
+
+              <div class="form-actions">
+                <button type="submit" id="guestbook-submit" class="retro-btn retro-btn--primary">Sign Studio Guestbook</button>
+              </div>
+            </form>
+
+            <div id="guestbook-state" class="guestbook-state" aria-live="polite"></div>
+            <ul id="guestbook-list" class="guestbook-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Project Case Study Detail Dialog -->
+  <div id="project-detail-dialog" class="project-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="detail-title" hidden>
+    <div class="dialog-backdrop" data-dialog-close></div>
+    <div class="dialog-sheet">
+      <div class="dialog-header">
+        <button type="button" id="detail-back-btn" class="retro-btn retro-btn--secondary">Back to Work</button>
+        <nav id="detail-breadcrumb" class="detail-breadcrumb" aria-label="Case study breadcrumb"></nav>
+      </div>
+      <div class="dialog-body">
+        <h2 id="detail-title" class="detail-title">Case Study</h2>
+        <div id="detail-content" class="detail-content" tabindex="0"></div>
+      </div>
+      <div class="dialog-footer">
+        <button type="button" id="detail-prev-btn" class="retro-btn retro-btn--secondary">Previous Case Study</button>
+        <button type="button" id="detail-next-btn" class="retro-btn retro-btn--primary">Next Case Study</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Site Footer -->
+  <footer id="site-footer" class="site-footer">
+    <div class="footer-rainbow-rule" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/illustrations/brand-mark.svg" width="36" height="36" alt="">
+        <div>
+          <p class="footer-brand-name">Alvarez Studio</p>
+          <p class="footer-brand-sub">Portland, Oregon</p>
+        </div>
+      </div>
+      <nav aria-label="Footer navigation">
+        <ul id="footer-links" class="footer-links"></ul>
+      </nav>
+      <p id="footer-copy" class="footer-copy">© 2026 Theo Alvarez. Portland, Oregon.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="src/scripts/app.js"></script>
+</body>
+</html>

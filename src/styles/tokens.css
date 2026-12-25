@@ -1,0 +1,74 @@
+/* ==========================================================================
+   Retro 70s Studio Design Tokens & Self-Hosted Typography
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 700 900;
+  font-display: swap;
+  src: url('../../assets/fonts/fraunces-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Shrikhand';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../assets/fonts/shrikhand-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../../assets/fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+}
+
+:root {
+  /* Core Surfaces & Ink */
+  --bg-charcoal: #1E1D1B;
+  --surface-charcoal-elevated: #2A2825;
+  --bg-cream: #F5EFE2;
+  --surface-paper: #FAF5E8;
+  --surface-cream-muted: #EDE4D0;
+
+  /* Foreground Text Tokens */
+  --ink-primary: #1E1D1B;
+  --ink-muted: #524D44;
+  --cream-primary: #F5EFE2;
+  --cream-muted: #C9C0B1;
+
+  /* Retro 70s Ribbon & Accent Palette */
+  --accent-marigold: #F7C948;
+  --accent-tangerine: #F28C38;
+  --accent-plum: #6B4C9A;
+  --accent-coral: #E85D4A;
+  --accent-berry: #D94E8F; /* Non-text SVG & ribbon stripe only */
+  --accent-lilac: #9E8CE0;
+
+  /* Typography Families */
+  --font-display: 'Fraunces', 'Cooper Black', Georgia, serif;
+  --font-groovy: 'Shrikhand', 'Fraunces', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* Borders, Radii & Tactile Offset Shadows */
+  --border-ink: 2.5px solid #1E1D1B;
+  --radius-card: 18px;
+  --radius-panel: 24px;
+  --radius-pill: 999px;
+  --radius-chip: 10px;
+  --shadow-retro-sm: 3px 3px 0 #1E1D1B;
+  --shadow-retro-md: 5px 5px 0 #1E1D1B;
+  --shadow-retro-lg: 8px 8px 0 #1E1D1B;
+
+  /* Layout & Motion Scale */
+  --container-max: 1180px;
+  --gutter: clamp(1rem, 3.2vw, 2.25rem);
+  --nav-offset: 96px;
+  --space-section-y: clamp(3.25rem, 6.5vw, 5.75rem);
+  --focus-outline: 3px solid #F7C948;
+  --transition-snappy: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-spring: 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}

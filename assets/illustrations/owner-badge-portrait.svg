@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Illustrated retro portrait of Theo Alvarez">
+  <defs>
+    <clipPath id="portrait-circle-clip">
+      <circle cx="120" cy="120" r="106"/>
+    </clipPath>
+  </defs>
+
+  <!-- Hard offset backdrop shadow -->
+  <circle cx="124" cy="124" r="108" fill="#1E1D1B"/>
+
+  <!-- Main circular medallion background -->
+  <circle cx="120" cy="120" r="108" fill="#F7C948" stroke="#1E1D1B" stroke-width="4"/>
+
+  <g clip-path="url(#portrait-circle-clip)">
+    <!-- Retro sunset stripes behind bust -->
+    <rect x="12" y="12" width="216" height="60" fill="#6B4C9A"/>
+    <rect x="12" y="72" width="216" height="22" fill="#D94E8F"/>
+    <rect x="12" y="94" width="216" height="22" fill="#E85D4A"/>
+    <rect x="12" y="116" width="216" height="22" fill="#F28C38"/>
+    <rect x="12" y="138" width="216" height="90" fill="#F7C948"/>
+
+    <!-- Subtle sunburst halo behind head -->
+    <circle cx="120" cy="112" r="64" fill="#FAF5E8" stroke="#1E1D1B" stroke-width="3"/>
+
+    <!-- Shoulders & retro studio overshirt -->
+    <path d="M 42 232 C 44 180, 74 164, 120 164 C 166 164, 196 180, 198 232 Z"
+          fill="#6B4C9A" stroke="#1E1D1B" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Inner cream tee & coral collar -->
+    <path d="M 92 165 L 120 198 L 148 165 Z" fill="#FAF5E8" stroke="#1E1D1B" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M 88 166 L 106 186 L 94 198 L 76 176 Z" fill="#E85D4A" stroke="#1E1D1B" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M 152 166 L 134 186 L 146 198 L 164 176 Z" fill="#E85D4A" stroke="#1E1D1B" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Enamel studio pin on lapel -->
+    <circle cx="158" cy="200" r="7" fill="#F7C948" stroke="#1E1D1B" stroke-width="2.5"/>
+
+    <!-- Neck & chin shadow -->
+    <rect x="104" y="136" width="32" height="36" rx="12" fill="#F28C38" stroke="#1E1D1B" stroke-width="3.5"/>
+    <path d="M 104 148 C 114 156, 126 156, 136 148 L 136 138 L 104 138 Z" fill="#E85D4A"/>
+
+    <!-- Ears -->
+    <circle cx="76" cy="108" r="11" fill="#F5EFE2" stroke="#1E1D1B" stroke-width="3.5"/>
+    <circle cx="164" cy="108" r="11" fill="#F5EFE2" stroke="#1E1D1B" stroke-width="3.5"/>
+    <path d="M 74 105 C 77 105, 78 110, 75 112" fill="none" stroke="#1E1D1B" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M 166 105 C 163 105, 162 110, 165 112" fill="none" stroke="#1E1D1B" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- Back hair volume -->
+    <path d="M 72 96 C 68 56, 94 42, 122 42 C 152 42, 174 60, 168 96 Z" fill="#1E1D1B"/>
+
+    <!-- Face -->
+    <path d="M 78 96 C 78 66, 96 56, 120 56 C 144 56, 162 66, 162 96 C 162 128, 144 148, 120 148 C 96 148, 78 128, 78 96 Z"
+          fill="#FAF5E8" stroke="#1E1D1B" stroke-width="3.5"/>
+
+    <!-- Warm tangerine blush cheeks -->
+    <ellipse cx="92" cy="116" rx="8" ry="5" fill="#F28C38" opacity="0.45"/>
+    <ellipse cx="148" cy="116" rx="8" ry="5" fill="#F28C38" opacity="0.45"/>
+
+    <!-- Expressive retro wavy hair swoop -->
+    <path d="M 75 95 C 72 62, 92 40, 122 40 C 150 40, 169 58, 165 94 C 157 76, 144 74, 132 76 C 118 78, 108 68, 95 72 C 85 75, 80 84, 75 95 Z"
+          fill="#1E1D1B" stroke="#1E1D1B" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Hair highlight wave -->
+    <path d="M 96 56 C 112 49, 132 50, 146 58" fill="none" stroke="#9E8CE0" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Eyebrows -->
+    <path d="M 90 88 Q 100 83 110 87" fill="none" stroke="#1E1D1B" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 130 87 Q 140 83 150 88" fill="none" stroke="#1E1D1B" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Eyes & Retro Round Glasses -->
+    <circle cx="100" cy="102" r="4" fill="#1E1D1B"/>
+    <circle cx="140" cy="102" r="4" fill="#1E1D1B"/>
+    <circle cx="100" cy="102" r="14" fill="none" stroke="#1E1D1B" stroke-width="3.5"/>
+    <circle cx="140" cy="102" r="14" fill="none" stroke="#1E1D1B" stroke-width="3.5"/>
+    <!-- Marigold inner rim accent on glasses -->
+    <circle cx="100" cy="102" r="11" fill="none" stroke="#F7C948" stroke-width="1.5"/>
+    <circle cx="140" cy="102" r="11" fill="none" stroke="#F7C948" stroke-width="1.5"/>
+    <!-- Glasses bridge & temples -->
+    <path d="M 114 101 Q 120 97 126 101" fill="none" stroke="#1E1D1B" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="78" y1="101" x2="86" y2="101" stroke="#1E1D1B" stroke-width="3"/>
+    <line x1="154" y1="101" x2="162" y2="101" stroke="#1E1D1B" stroke-width="3"/>
+    <!-- Lens glint -->
+    <line x1="93" y1="95" x2="97" y2="91" stroke="#FAF5E8" stroke-width="2" stroke-linecap="round"/>
+    <line x1="133" y1="95" x2="137" y2="91" stroke="#FAF5E8" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Stylized nose & warm smile -->
+    <path d="M 120 104 L 117 115 L 123 116" fill="none" stroke="#1E1D1B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 107 124 Q 120 135 133 124" fill="none" stroke="#1E1D1B" stroke-width="3.2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Crisp outer ring stroke over clipped layer -->
+  <circle cx="120" cy="120" r="108" fill="none" stroke="#1E1D1B" stroke-width="4"/>
+
+  <!-- 4-point retro sparkle accents -->
+  <path d="M 40 44 L 43 52 L 51 55 L 43 58 L 40 66 L 37 58 L 29 55 L 37 52 Z" fill="#FAF5E8" stroke="#1E1D1B" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M 198 182 L 200.5 188.5 L 207 191 L 200.5 193.5 L 198 200 L 195.5 193.5 L 189 191 L 195.5 188.5 Z" fill="#9E8CE0" stroke="#1E1D1B" stroke-width="2" stroke-linejoin="round"/>
+</svg>

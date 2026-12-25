@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+  <!-- Subtle retro rainbow ribbon peeking along the wave ridge -->
+  <path d="M -20 56 C 210 12, 410 88, 690 48 C 960 10, 1180 82, 1460 34 L 1460 120 L -20 120 Z"
+        fill="#6B4C9A" stroke="#1E1D1B" stroke-width="3"/>
+  <path d="M -20 65 C 210 21, 410 95, 690 56 C 960 18, 1180 89, 1460 42 L 1460 120 L -20 120 Z"
+        fill="#E85D4A" stroke="#1E1D1B" stroke-width="3"/>
+  <path d="M -20 74 C 210 30, 410 102, 690 64 C 960 27, 1180 96, 1460 50 L 1460 120 L -20 120 Z"
+        fill="#F7C948" stroke="#1E1D1B" stroke-width="3"/>
+  <!-- Foreground warm cream horizon seamlessly matching #F5EFE2 About section -->
+  <path d="M -20 83 C 210 40, 410 110, 690 73 C 960 37, 1180 104, 1460 59 L 1460 124 L -20 124 Z"
+        fill="#F5EFE2" stroke="#1E1D1B" stroke-width="3.5"/>
+</svg>
