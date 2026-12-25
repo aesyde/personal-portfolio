@@ -38,7 +38,7 @@
   background-color: var(--bg-charcoal);
   color: var(--cream-primary);
   overflow-x: clip;
-  padding-top: clamp(5.75rem, 10vw, 7.5rem);
+  padding-top: clamp(6.5rem, 11vw, 8.25rem);
   padding-bottom: clamp(6rem, 12vw, 9.25rem);
 }
 
@@ -123,9 +123,10 @@
    2. About, Atelier Split & Timeline (#about)
    -------------------------------------------------------------------------- */
 
-.about-section {
+#about.about-section {
   background-color: var(--bg-cream);
   color: var(--ink-primary);
+  scroll-margin-top: 0px;
 }
 
 .about-split {
@@ -300,7 +301,7 @@
   }
 
   .hero-section {
-    padding-top: 5.25rem;
+    padding-top: 6rem;
     padding-bottom: 5.5rem;
   }
 

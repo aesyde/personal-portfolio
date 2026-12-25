@@ -194,8 +194,10 @@
 }
 
 .site-header {
-  position: sticky;
-  top: 6px;
+  position: fixed;
+  top: 10px;
+  left: 0;
+  right: 0;
   z-index: 800;
   padding-top: 0;
   pointer-events: none;
@@ -746,17 +748,18 @@
 }
 
 .atelier-frame {
-  padding: 0.85rem;
-  background-color: var(--surface-paper);
-  border: var(--border-ink);
+  padding: 0;
+  background-color: transparent;
+  border: none;
   border-radius: var(--radius-panel);
-  box-shadow: var(--shadow-retro-md);
+  box-shadow: none;
 }
 
 .atelier-frame img {
+  display: block;
   width: 100%;
   height: auto;
-  border-radius: calc(var(--radius-panel) - 8px);
+  border-radius: var(--radius-panel);
 }
 
 /* Vinyl Studio Player (#vinyl-player) */
@@ -1662,15 +1665,15 @@
   border: var(--border-ink);
   border-radius: var(--radius-card);
   overflow: hidden;
-  background-color: var(--surface-cream-muted);
+  background-color: var(--bg-charcoal);
 }
 
 .detail-cover img {
   display: block;
   width: 100%;
+  max-height: clamp(190px, 30vh, 270px);
   height: auto;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .detail-meta-strip {
@@ -1906,6 +1909,14 @@
     width: 100%;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem;
+    padding: 0.45rem;
+    border-radius: var(--radius-panel);
+  }
+
+  .showcase-tab {
+    justify-content: center;
+    padding: 0.5rem 0.65rem;
   }
 
   .tab-indicator {
@@ -1915,6 +1926,7 @@
   .showcase-tab.is-active,
   .showcase-tab[aria-selected="true"] {
     background-color: var(--accent-plum);
+    border: 2px solid var(--ink-primary);
   }
 
   .form-actions > .retro-btn {
