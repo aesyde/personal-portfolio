@@ -317,6 +317,31 @@ def test_audio_timer_and_dynamic_reduced_motion(cdp: vp.CDPWebSocketClient, base
         and reduced_state["hiddenReveals"] == 0
     ), f"Dynamic reduced-motion failed: {reduced_state}"
 
+    # Verify nav pill & showcase tab indicators STILL align accurately under reduced motion
+    pill_alignment = cdp.eval_js(
+        """(() => {
+            const workNav = document.querySelector('#primary-nav [data-nav-link="work"]');
+            workNav.click();
+            const toolkitTab = document.querySelector('#showcase-tabs [data-tab="toolkit"]');
+            toolkitTab.click();
+            const navInd = document.getElementById('nav-pill-indicator').getBoundingClientRect();
+            const workRect = workNav.getBoundingClientRect();
+            const tabInd = document.getElementById('tab-indicator').getBoundingClientRect();
+            const tabRect = toolkitTab.getBoundingClientRect();
+            return {
+                navDeltaX: Math.abs(navInd.left - workRect.left),
+                tabDeltaX: Math.abs(tabInd.left - tabRect.left),
+                tabDeltaY: Math.abs(tabInd.top - tabRect.top)
+            };
+        })()""",
+        await_promise=False,
+    )
+    assert (
+        pill_alignment["navDeltaX"] <= 3.0
+        and pill_alignment["tabDeltaX"] <= 3.0
+        and pill_alignment["tabDeltaY"] <= 3.0
+    ), f"Pill indicators misaligned under reduced motion: {pill_alignment}"
+
 
 def test_curtain_reveal_and_card_tilt_reset(cdp: vp.CDPWebSocketClient, base_url: str) -> None:
     vp.set_viewport(cdp, 1440, 900, mobile=False)

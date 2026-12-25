@@ -255,7 +255,6 @@
   background-color: var(--accent-plum);
   border: 2px solid var(--ink-primary);
   border-radius: var(--radius-pill);
-  box-shadow: 2px 2px 0 var(--ink-primary);
   pointer-events: none;
   opacity: 0;
   transition: transform var(--transition-spring), width var(--transition-spring), opacity 150ms ease;
@@ -1022,19 +1021,18 @@
   padding: 0.35rem;
   background-color: var(--surface-cream-muted);
   border: var(--border-ink);
-  border-radius: var(--radius-panel);
+  border-radius: var(--radius-pill);
   box-shadow: var(--shadow-retro-sm);
 }
 
 .tab-indicator {
   position: absolute;
-  top: 0.35rem;
+  top: 0;
   left: 0;
   height: 44px;
   background-color: var(--accent-plum);
   border: 2px solid var(--ink-primary);
   border-radius: var(--radius-pill);
-  box-shadow: 2px 2px 0 var(--ink-primary);
   pointer-events: none;
   opacity: 0;
   transition: transform var(--transition-spring), width var(--transition-spring), height var(--transition-spring), opacity 150ms ease;

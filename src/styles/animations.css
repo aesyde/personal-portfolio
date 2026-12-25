@@ -223,7 +223,10 @@
 
   .nav-pill-indicator,
   .tab-indicator,
-  .scroll-ribbon-progress,
+  .scroll-ribbon-progress {
+    transition: none !important;
+  }
+
   #hero-backdrop {
     transition: none !important;
     transform: none !important;
